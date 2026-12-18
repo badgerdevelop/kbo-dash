@@ -108,6 +108,7 @@ svg text{font-size:11px;fill:var(--mute);font-family:"Plus Jakarta Sans","Noto S
 .tag.r{background:#fde7e8;color:var(--redInk)}.tag.n{background:#e3e8f4;color:#012063}
 .empty{font-size:14px;color:var(--mute);padding:18px 0}
 .tabbar,.recSw{display:none}
+.bar>div:first-child{position:relative}.back:not([hidden])~h1,.back:not([hidden])~p{padding-left:52px}.back{position:absolute;left:-2px;top:2px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:10px;background:var(--panel);color:var(--navy);cursor:pointer;box-shadow:0 1px 3px rgb(0 0 0/.08)}.back[hidden]{display:none}.back:hover{background:var(--soft)}.back .i{width:22px;height:22px;stroke-width:2.2}
 .tl,.fit5{position:relative;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 /* 선수 비교 */
 #cmpCard{margin-top:0}.ex{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--skyInk);cursor:pointer}
@@ -258,7 +259,7 @@ details summary{cursor:pointer;font-weight:600}
   <div class="recSw" id="recSw" hidden><a href="#hitters">타자 기록</a><a href="#pitchers">투수 기록</a></div>
   <div class="mInst" id="mInst" hidden><span><b>앱으로 설치</b><small id="mInstTxt">홈 화면 아이콘으로 바로 열 수 있어요</small></span><button type="button" id="mInstGo">설치</button><button type="button" id="mInstX" aria-label="설치 안내 닫기">×</button></div>
   <div class="bar">
-    <div><h1 id="title">KBO 데이터</h1><p id="sub">불러오는 중…</p></div>
+    <div><button type="button" class="back" id="backB" aria-label="뒤로" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="title">KBO 데이터</h1><p id="sub">불러오는 중…</p></div>
     <div class="tools">
       <div class="seg" id="seasons" role="group" aria-label="시즌 선택"></div>
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="q" placeholder="선수 검색" aria-label="선수 검색" autocomplete="off"><div class="sugg" id="sugg"></div></label>
@@ -804,8 +805,8 @@ function teamV(){
   </div>`;
   $('v-team').querySelectorAll('.trk button').forEach(b=>b.onclick=()=>{S.y=+b.dataset.y;render()});
 }
-const VIEWS={home:['리그 한눈에',home],standings:['팀 순위',standings],hitters:['타자 기록',hittersV],pitchers:['투수 기록',pitchersV],player:['선수 · 관심 선수',playerV],stove:['2027 스토브리그',stove],review:['시즌 결산',review],team:['팀',teamV],pre27:['2027 시범경기',()=>soonV('pre')],reg27:['2027 정규시즌',()=>{if(D.seasons.includes(2027)){S.y=2027;location.hash='home';return}soonV('reg')}]};
-function route(){const v=(location.hash||'#home').slice(1);const m=v.match(/^team-(\w+)$/);if(m&&D.teams[m[1]]){S.tc=m[1];return'team'}return VIEWS[v]?v:'home'}
+const VIEWS={home:['리그 한눈에',home],standings:['팀 순위',standings],hitters:['타자 기록',hittersV],pitchers:['투수 기록',pitchersV],player:['선수 · 관심 선수',playerV],stove:['2027 스토브리그',stove],review:['시즌 결산',review],team:['팀',teamV],pre27:['2027 시범경기',()=>soonV('pre')],reg27:['2027 정규시즌',()=>{if(D.seasons.includes(2027)){S.y=2027;location.replace('#home');return}soonV('reg')}]};
+function route(){const v=(location.hash||'#home').slice(1);if(v.startsWith('player/')){try{S.pid=decodeURIComponent(v.slice(7))}catch(e){}return'player'}const m=v.match(/^team-(\w+)$/);if(m&&D.teams[m[1]]){S.tc=m[1];return'team'}return VIEWS[v]?v:'home'}
 function render(){setTimeout(fitTL,0);
   const v=route();
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -819,7 +820,7 @@ function render(){setTimeout(fitTL,0);
 }
 document.addEventListener('click',e=>{
   const s=e.target.closest('.star');if(s){const k=s.dataset.f;favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];store.set('favs',favs);render();return}
-  const p=e.target.closest('.pn');if(p){S.pid=p.dataset.p;$('sugg').style.display='none';if(location.hash!=='#player')location.hash='player';else render();window.scrollTo({top:0})}
+  const p=e.target.closest('.pn');if(p){S.pid=p.dataset.p;$('sugg').style.display='none';const h='#player/'+encodeURIComponent(S.pid);if(location.hash!==h)location.hash=h;else render();window.scrollTo({top:0})}
 });
 $('q').addEventListener('input',e=>{const q=e.target.value.trim();const box=$('sugg');if(!q){box.style.display='none';return}
   const seen=new Map();[...D.H,...D.P].forEach(r=>{if(r.n.includes(q)){const o=seen.get(r.id);if(!o||o.y<r.y)seen.set(r.id,r)}});
@@ -867,9 +868,13 @@ document.addEventListener('click',e=>{const th=e.target.closest('table.st thead 
 document.addEventListener('keydown',e=>{const th=e.target.closest&&e.target.closest('table.st thead th');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sortTable(th)}});
 new MutationObserver(()=>document.querySelectorAll('table.st thead th:not([tabindex])').forEach(th=>{th.tabIndex=0;th.setAttribute('aria-label',th.textContent+' 기준 정렬')})).observe(document.body,{childList:true,subtree:true});
 (()=>{const sh=$('more'),btn=$('moreB'),close=()=>{sh.hidden=true;btn.setAttribute('aria-expanded','false')};
-  btn.onclick=()=>{const cur=location.hash||'#home',pick=h=>{const a=document.querySelector(`#nav a[href="${h}"]`);if(!a)return'';const c=a.cloneNode(true);c.classList.toggle('on',h===cur);return c.outerHTML};
+  btn.onclick=()=>{const cur=(location.hash||'#home').split('/')[0],pick=h=>{const a=document.querySelector(`#nav a[href="${h}"]`);if(!a)return'';const c=a.cloneNode(true);c.classList.toggle('on',h===cur);return c.outerHTML};
     $('moreL').innerHTML=pick('#review')+pick('#player')+'<small>2027 시즌</small>'+pick('#pre27')+pick('#reg27');sh.hidden=false;btn.setAttribute('aria-expanded','true')};
   $('moreBg').onclick=close;$('moreL').addEventListener('click',e=>{if(e.target.closest('a'))close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
+// 앱 안 뒤로가기: 화면을 옮길 때마다 몇 단계 들어왔는지 기록해, 처음 연 화면이 아니면 제목 왼쪽에 ← 버튼
+(()=>{const b=$('backB');let d=0;try{if(!history.state||history.state.d==null)history.replaceState({d:0},'');d=history.state.d}catch(e){}
+  const upd=()=>{b.hidden=d<1};upd();b.onclick=()=>history.back();
+  addEventListener('hashchange',()=>{try{if(!history.state||history.state.d==null)history.replaceState({d:d+1},'');d=history.state.d}catch(e){d++}upd()})})();
 window.addEventListener('hashchange',render);// 연표: 5개만 보이고 나머지는 스크롤, 고른 시즌이 보이게
 function fitTL(){document.querySelectorAll('.tl,.fit5').forEach(el=>{const it=el.children;if(!el.offsetParent)return;if(it.length<=5){el.style.maxHeight='';return}const g=parseFloat(getComputedStyle(el).rowGap)||0;el.style.maxHeight=(it[5].offsetTop-it[0].offsetTop-g)+'px';const now=el.querySelector('.now');if(now)el.scrollTop=Math.max(0,now.offsetTop-it[0].offsetTop-(el.clientHeight-now.offsetHeight)/2)})}
 new MutationObserver(()=>requestAnimationFrame(fitTL)).observe(document.getElementById('v-home').parentNode,{childList:true,subtree:true});
