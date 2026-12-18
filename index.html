@@ -860,6 +860,7 @@ const trendRO=new ResizeObserver(()=>drawTrend());
   $('mInstX').addEventListener('click',()=>{mb.hidden=true;store.set('mInstX',true)});
   $('mInstGo').addEventListener('click',async()=>{
     if(!own){window.open(PAGES,'_blank','noopener');mt.textContent='새 탭의 대시보드에서 설치를 한 번 더 누르세요.';return}
+    if(ios){location.href='kbo-dash.mobileconfig';mt.textContent='"허용"을 누른 뒤 설정 앱 → "다운로드된 프로필" → "설치"를 누르면 홈 화면에 아이콘이 생겨요. (Safari에서 열어 주세요)';return}
     if(ev){ev.prompt();const r=await ev.userChoice;ev=null;if(r.outcome==='accepted')mb.hidden=true;else mt.textContent='설치를 취소했어요. 다시 누르면 설치할 수 있어요.';return}
     mt.textContent=ios?'Safari 아래쪽 공유 버튼(네모에 화살표) → "홈 화면에 추가"를 누르세요.':'브라우저 메뉴(⋮) → "앱 설치" 또는 "홈 화면에 추가"를 누르세요.'});
   if(own&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
