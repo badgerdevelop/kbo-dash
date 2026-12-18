@@ -32,6 +32,7 @@ aside{background:var(--side);color:#dfe6f5;padding:22px 14px;position:sticky;top
 .nav a:hover{background:rgb(255 255 255/.07)}.nav a.on{background:rgb(255 255 255/.13);color:#fff;box-shadow:inset 3px 0 0 var(--sky)}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 aside .inst{margin:auto 6px 10px;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border:0;border-radius:10px;background:var(--sky);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}aside .inst:hover{filter:brightness(1.08)}aside .inst[hidden]{display:none}
+.mInst{display:none}
 aside .instHelp{margin:0 8px 10px;font-size:12px;line-height:1.5;color:#b9c6e6}
 aside .foot{font-size:12px;color:#8494ba;padding:0 10px;line-height:1.5}
 aside .tri{display:flex;gap:4px;margin:0 10px 10px}aside .tri i{height:4px;flex:1;border-radius:2px}
@@ -202,7 +203,10 @@ details summary{cursor:pointer;font-weight:600}
 @media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{display:none}main{padding-bottom:96px}
  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--panel);box-shadow:0 -4px 20px rgb(0 0 0/.08);justify-content:space-around;padding:6px 4px max(6px,env(safe-area-inset-bottom));z-index:5}
  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;min-width:44px;min-height:44px;justify-content:center}.tabbar a.on{color:var(--navy);font-weight:700}
- .search{flex:1 1 100%}}
+ .search{flex:1 1 100%}
+ .mInst:not([hidden]){display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 10px 10px 14px;border-radius:12px;background:var(--navy);color:#fff}
+ .mInst span{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}.mInst small{font-size:12px;line-height:1.45;color:#c9d4ef}
+ .mInst button{border:0;font:inherit;cursor:pointer;min-height:40px}.mInst #mInstGo{padding:0 16px;border-radius:10px;background:var(--sky);color:#fff;font-weight:700}.mInst #mInstX{width:36px;background:none;color:#c9d4ef;font-size:20px}}
 @container main (max-width:640px){.lead,.pcard{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container main (max-width:560px){table{font-size:13px}.kpi{padding:14px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
@@ -241,6 +245,7 @@ details summary{cursor:pointer;font-weight:600}
 </aside>
 
 <main>
+  <div class="mInst" id="mInst" hidden><span><b>앱으로 설치</b><small id="mInstTxt">홈 화면 아이콘으로 바로 열 수 있어요</small></span><button type="button" id="mInstGo">설치</button><button type="button" id="mInstX" aria-label="설치 안내 닫기">×</button></div>
   <div class="bar">
     <div><h1 id="title">KBO 데이터</h1><p id="sub">불러오는 중…</p></div>
     <div class="tools">
@@ -848,10 +853,18 @@ const trendRO=new ResizeObserver(()=>drawTrend());
 (()=>{const PAGES='https://badgerdevelop.github.io/kbo-dash/',btn=$('inst'),help=$('instHelp');let ev=null;
   const own=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
   const say=t=>{help.textContent=t;help.hidden=false};
-  if(matchMedia('(display-mode: standalone)').matches){btn.hidden=true;return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const mb=$('mInst'),mt=$('mInstTxt');
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){btn.hidden=true;return}
+  if(!store.get('mInstX',false))mb.hidden=false;
+  $('mInstX').addEventListener('click',()=>{mb.hidden=true;store.set('mInstX',true)});
+  $('mInstGo').addEventListener('click',async()=>{
+    if(!own){window.open(PAGES,'_blank','noopener');mt.textContent='새 탭의 대시보드에서 설치를 한 번 더 누르세요.';return}
+    if(ev){ev.prompt();const r=await ev.userChoice;ev=null;if(r.outcome==='accepted')mb.hidden=true;else mt.textContent='설치를 취소했어요. 다시 누르면 설치할 수 있어요.';return}
+    mt.textContent=ios?'Safari 아래쪽 공유 버튼(네모에 화살표) → "홈 화면에 추가"를 누르세요.':'브라우저 메뉴(⋮) → "앱 설치" 또는 "홈 화면에 추가"를 누르세요.'});
   if(own&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
-  addEventListener('appinstalled',()=>{btn.hidden=true;say('설치됐어요. 시작 메뉴와 바탕화면에서 열 수 있어요.')});
+  addEventListener('appinstalled',()=>{btn.hidden=true;mb.hidden=true;say('설치됐어요. 시작 메뉴와 바탕화면에서 열 수 있어요.')});
   btn.addEventListener('click',async()=>{
     if(!own){window.open(PAGES,'_blank','noopener');say('새 탭의 대시보드에서 이 버튼을 한 번 더 누르면 설치돼요.');return}
     if(ev){ev.prompt();const r=await ev.userChoice;ev=null;if(r.outcome!=='accepted')say('설치를 취소했어요. 다시 누르면 설치할 수 있어요.');return}
