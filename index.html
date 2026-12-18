@@ -761,7 +761,7 @@ function teamV(){
     <div class="card"><div class="ch"><div><h2>선발진</h2><p>${y} 선발 등판 순</p></div></div><div class="scroll"><table class="st"><thead><tr><th class="l">선수</th><th>선발</th><th>이닝</th><th>승-패</th><th>ERA</th><th>FIP</th><th>WHIP</th><th>탈삼진</th></tr></thead><tbody>${sp.map(p=>`<tr><td class="l">${nm(p)}</td><td>${p.GS}</td><td>${ipS(p.OUT)}</td><td>${p.W}-${p.L}</td><td><b>${f2(p.ERA)}</b></td><td>${f2(p.FIP)}</td><td>${f2(p.WHIP)}</td><td>${p.SO}</td></tr>`).join('')}</tbody></table></div></div>
     <div class="card"><div class="ch"><div><h2>불펜</h2><p>${y} 세이브·홀드·이닝 기여 순</p></div></div><div class="scroll"><table class="st"><thead><tr><th class="l">선수</th><th>경기</th><th>이닝</th><th>세이브</th><th>홀드</th><th>ERA</th><th>FIP</th><th>WHIP</th></tr></thead><tbody>${rp.map(p=>`<tr><td class="l">${nm(p)}</td><td>${p.G}</td><td>${ipS(p.OUT)}</td><td>${p.SV}</td><td>${p.HLD}</td><td><b>${f2(p.ERA)}</b></td><td>${f2(p.FIP)}</td><td>${f2(p.WHIP)}</td></tr>`).join('')}</tbody></table></div></div>
   </div>
-  <div class="card"><div class="ch"><div><h2>2027 준비 현황</h2><p>12월 11일 기준 · 구단 발표와 보도</p></div><a class="more" href="#stove">스토브리그 전체 ›</a></div>
+  <div class="card"><div class="ch"><div><h2>2027 준비 현황</h2><p><span data-asof>${LU&&LU.asof?`${+LU.asof.split('-')[1]}월 ${+LU.asof.split('-')[2]}일`:''}</span> 기준 · 구단 발표와 보도</p></div><a class="more" href="#stove">스토브리그 전체 ›</a></div>
     <div class="g half" style="margin:0">
       <div><h3 class="sub3" style="margin-top:0">감독</h3><p style="margin:0"><b>${esc(mg?mg[1]:'')}</b> <span style="color:var(--mute)">${esc(mg?mg[2]:'')}</span></p><h3 class="sub3">외국인 · 아시아쿼터</h3><p style="margin:0">${esc(fx)}</p></div>
       <div><h3 class="sub3" style="margin-top:0">FA</h3>${fa.length?`<table><tbody>${fa.map(f=>`<tr><td class="l"><b>${esc(f[0])}</b> <small style="color:var(--mute)">${esc(f[2])}</small></td><td class="l">${f[4]==='미계약'?'<span class="tag r">미계약</span>':f[1]===c&&f[5]===c?'<span class="tag">잔류</span>':f[5]===c?`<span class="tag n">영입 ← ${esc(TN(f[1]))}</span>`:`<span class="tag r">이적 → ${esc(TN(f[5]))}</span>`}</td><td class="l">${esc(f[6]||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty" style="padding:4px 0">FA 대상자 없음</p>'}</div>
@@ -776,7 +776,7 @@ function render(){setTimeout(fitTL,0);
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#nav a,#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
   $('title').textContent=v==='team'?D.teams[S.tc].full:VIEWS[v][0];
-  $('sub').textContent=v==='stove'?'2026.12.12 기준 · 구단 발표와 보도':/27$/.test(v)?'개막 전 · 일정과 기록은 아직 없어요':`${S.y} 신한 SOL KBO 리그 · KBO 기록실 (${D.updated} 수집)`;
+  $('sub').textContent=v==='stove'?`${((LU&&LU.asof)||'').replace(/-/g,'.')} 기준 · 구단 발표와 보도`:/27$/.test(v)?'개막 전 · 일정과 기록은 아직 없어요':`${S.y} 신한 SOL KBO 리그 · KBO 기록실 (${D.updated} 수집)`;
   $('seasons').style.display=v==='stove'||/27$/.test(v)?'none':'';
   seasonsBar();VIEWS[v][1]();
 }
@@ -836,7 +836,7 @@ window.addEventListener('resize',fitTL);
 window.addEventListener('hashchange',()=>{render();requestAnimationFrame(fitTL);if(/^#team-/.test(location.hash))window.scrollTo({top:0})});
 const trendRO=new ResizeObserver(()=>drawTrend());
 
-fetch('lineup.json').then(r=>r.ok?r.json():null).catch(()=>null).then(l=>{LU=l;if($('v-stove')?.classList.contains('on'))luV()});
+fetch('lineup.json').then(r=>r.ok?r.json():null).catch(()=>null).then(l=>{LU=l;if(l&&l.asof){const[,m,dd]=l.asof.split('-');document.querySelectorAll('[data-asof]').forEach(x=>x.textContent=`${+m}월 ${+dd}일`);if($('v-stove')?.classList.contains('on'))$('sub').textContent=`${l.asof.replace(/-/g,'.')} 기준 · 구단 발표와 보도`}if($('v-stove')?.classList.contains('on'))luV()});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.H=d.h.map(a=>obj(HK,a));D.P=d.p.map(a=>obj(PK,a));buildPK();favs=[...new Set(favs.map(k=>k.includes('|')?(PKM.get(k)||k):k))];store.set('favs',favs);computeAdv();S.y=d.seasons[d.seasons.length-1];if(d.seasons.includes(2027)){const a=document.querySelector('a[href="#reg27"]');a.classList.remove('soon');a.querySelector('em')?.remove()}
   $('foot').textContent=`KBO 기록실 ${d.seasons[0]}–${S.y} · ${d.updated} 수집`;trendRO.observe($('trend'));render()})
  .catch(()=>{$('sub').textContent='데이터를 불러오지 못했어요. 새로고침해 주세요.'});
