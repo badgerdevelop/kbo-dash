@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#012063">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KBO 데이터">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>KBO 데이터 대시보드</title>
 <meta name="claude:search" content="KBO 리그 2010–2026 시즌의 팀 순위와 타자·투수 기록을 한곳에서 보는 야구 데이터 대시보드. 시즌과 팀을 골라 순위표, 승률 추이, 타격·투구 리더보드를 보고, 선수를 검색해 시즌별 기록을 비교하며 관심 선수를 저장한다. 2027 스토브리그 FA 현황과 구단별 예상 라인업 시트, 시즌이 다른 선수끼리 나란히 놓는 선수 비교도 있다. 남색 사이드바와 흰 카드, 하늘색·빨간색 포인트의 리그 기록실 스타일.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -875,7 +878,7 @@ const trendRO=new ResizeObserver(()=>drawTrend());
     if(!own){window.open(PAGES,'_blank','noopener');mt.textContent='새 탭의 대시보드에서 설치를 한 번 더 누르세요.';return}
     if(inapp){if(kakao){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(PAGES);return}
       mt.textContent=ios?'오른쪽 아래 ⋯ 또는 공유 버튼 → "Safari로 열기"를 누르세요.':'오른쪽 위 ⋮ → "다른 브라우저로 열기"를 누르세요.';return}
-    if(ios){location.href='kbo-dash.mobileconfig';mt.textContent='"허용"을 누른 뒤 설정 앱 → "다운로드된 프로필" → "설치"를 누르면 홈 화면에 아이콘이 생겨요. (Safari에서 열어 주세요)';return}
+    if(ios){mt.innerHTML='① Safari 아래쪽 <b>공유</b> 버튼(네모에 위 화살표, 안 보이면 <b>⋯</b> → 공유)<br>② 목록을 올려 <b>홈 화면에 추가</b><br>③ 오른쪽 위 <b>추가</b>';return}
     if(ev){ev.prompt();const r=await ev.userChoice;ev=null;if(r.outcome==='accepted')mb.hidden=true;else mt.textContent='설치를 취소했어요. 다시 누르면 설치할 수 있어요.';return}
     mt.textContent=ios?'Safari 아래쪽 공유 버튼(네모에 화살표) → "홈 화면에 추가"를 누르세요.':'브라우저 메뉴(⋮) → "앱 설치" 또는 "홈 화면에 추가"를 누르세요.'});
   if(own&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
