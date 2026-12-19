@@ -221,6 +221,19 @@ details summary{cursor:pointer;font-weight:600}
 @container main (max-width:560px){table{font-size:13px}.kpi{padding:14px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
 
+
+.nTabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.nTabs button,.nTp button{font:inherit;cursor:pointer}
+.nTabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:700}
+.nTabs button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.nWrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.nG{width:100%;height:auto;display:block;background:var(--soft);border-radius:14px;border:1px solid var(--line)}.nG text{font:600 11px "Noto Sans KR";fill:var(--ink)}.nG text.hb{font-weight:800;font-size:12.5px}
+.nTp{display:flex;flex-direction:column;gap:6px}.nTp small,.nList small{color:var(--mute);font-size:12.5px}
+.nTp button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13.5px;font-weight:600}
+.nTp button span{font:700 12px "Space Grotesk";color:var(--mute);margin-right:2px}.nTp button i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:2px}
+.nTp button[aria-pressed=true]{border-color:#FF5A6B;box-shadow:inset 0 0 0 1px #FF5A6B}
+.nKw{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}.nKw i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.nList{margin-top:12px}.nA{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.nA span{display:block;font-weight:600;line-height:1.45}.nA small{color:var(--mute);font-size:12.5px}.nA:hover span{text-decoration:underline}
+@media(max-width:900px){.nWrap{grid-template-columns:minmax(0,1fr)}}
 /* ── 정문(내 구단·내 선수) ── */
 body.dk{--bg:#0B1626;--panel:#101E32;--ink:#F4F1EA;--mute:#A9B4C4;--line:#22344F;--soft:#16263D;--ghost:#2A3F5F;--sh:none;--skyInk:#8FB0DD;--redInk:#FF5A6B}
 body.dk .myW{border:1px solid var(--line)}
@@ -849,8 +862,41 @@ function teamV(){
   $('v-team').querySelectorAll('.trk button').forEach(b=>b.onclick=()=>{S.y=+b.dataset.y;render()});
 }
 
+
+// ── 내 소식: 뉴스 키워드 지도 (news.json, 네이버 검색 API 제목·요약 기반) ──
+let NEWS=null,newsTried=false;const NLAY={};
+const NCOL=['#FF5A6B','#8FB0DD','#E9B949','#6CC4A1','#C49BE8','#F08A4B'];
+function newsLoad(){if(newsTried)return;newsTried=true;fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{NEWS=j||false;if(route()==='home')render()},()=>{NEWS=false;if(route()==='home')render()}).catch(e=>console.error(e))}
+function newsLayout(key,g){if(NLAY[key])return NLAY[key];const n=g.n.length,W=600,H=330;let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const P=g.n.map((_,i)=>({x:W/2+Math.cos(i*2.4)*(40+i*3),y:H/2+Math.sin(i*2.4)*(30+i*2.2),dx:0,dy:0}));const k=Math.sqrt(W*H/n)*1.1;
+  for(let it=0;it<260;it++){const t=40*(1-it/260)+1;P.forEach(p=>{p.dx=0;p.dy=0});
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.hypot(dx,dy)||rnd();const f=k*k/d;dx/=d;dy/=d;P[i].dx+=dx*f;P[i].dy+=dy*f;P[j].dx-=dx*f;P[j].dy-=dy*f}
+    g.e.forEach(([a,b,w])=>{let dx=P[a].x-P[b].x,dy=P[a].y-P[b].y,d=Math.hypot(dx,dy)||1;const f=d*d/k*Math.min(1,.15+w*.05);dx/=d;dy/=d;P[a].dx-=dx*f;P[a].dy-=dy*f;P[b].dx+=dx*f;P[b].dy+=dy*f});
+    P.forEach(p=>{p.dx+=(W/2-p.x)*.05;p.dy+=(H/2-p.y)*.08;const d=Math.hypot(p.dx,p.dy)||1;p.x+=p.dx/d*Math.min(d,t);p.y+=p.dy/d*Math.min(d,t);p.x=Math.max(24,Math.min(W-24,p.x));p.y=Math.max(16,Math.min(H-16,p.y))})}
+  const xs=P.map(p=>p.x),ys=P.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);P.forEach(p=>{p.x=40+(p.x-x0)/Math.max(1,x1-x0)*(W-130);p.y=22+(p.y-y0)/Math.max(1,y1-y0)*(H-44)});
+  return NLAY[key]=P}
+function newsBody(team){
+  if(NEWS===null){newsLoad();return'<div class="myEmpty">기사를 불러오는 중…</div>'}
+  if(!NEWS||!NEWS.arts||!NEWS.arts.length)return'<div class="myEmpty"><b>첫 수집 전</b><br>네이버 검색 API 키를 등록하면 하루 한 번 최근 기사 제목과 요약에서 키워드를 뽑아, 함께 나오는 키워드끼리 주제로 묶어 보여 드려요.</div>';
+  const tabs=[['all','리그 전체']];if(team&&NEWS.g[team])tabs.push([team,TN(team)]);tabs.push(['fav','관심 선수']);
+  let sc=store.get('myNewsTab','all');if(!tabs.some(t=>t[0]===sc))sc='all';const tp=store.get('myNewsTp',-1);
+  const head=`<div class="nTabs">${tabs.map(([k,l])=>`<button type="button" data-nt="${k}" aria-pressed="${k===sc}">${esc(l)}</button>`).join('')}</div>`;
+  const art=a=>`<a class="nA" href="${esc(a[1])}" target="_blank" rel="noopener noreferrer"><span>${esc(a[0])}</span><small>${esc(a[2])} · ${esc(a[3])}</small></a>`;
+  const foot=`<p class="nt">${esc(NEWS.asof)} 수집 · 최근 ${NEWS.days}일 · ${esc(NEWS.src)}. 제목을 누르면 언론사 원문으로 가요.</p>`;
+  if(sc==='fav'){const L=NEWS.arts.filter(a=>a[5].some(p=>favs.includes(p)));
+    return head+(L.length?`<div class="nList">${L.slice(0,8).map(a=>art(a)+`<div class="nKw">${a[6].slice(0,5).map(w=>`<i>${esc(w)}</i>`).join('')}</div>`).join('')}</div>`:'<div class="myEmpty">최근 기사에 관심 선수 이름이 나오지 않았어요.</div>')+foot}
+  let g=NEWS.g[sc];if(!g)return head+'<div class="myEmpty">기사가 적어 키워드 지도를 그리지 못했어요.</div>'+foot;
+  const ge=[...g.e].sort((x,y)=>y[2]-x[2]).slice(0,g.n.length*1.8|0),used=[...new Set(ge.flat().filter((_,i)=>i%3<2))].sort((x,y)=>x-y),mp=new Map(used.map((o,i)=>[o,i]));g={...g,n:used.map(i=>g.n[i]),e:ge.map(([a,b,w])=>[mp.get(a),mp.get(b),w])};const P=newsLayout(sc,g),mf=Math.max(...g.n.map(x=>x[1]));
+  const on=i=>tp<0||g.n[i][2]===tp;
+  const svg=`<svg class="nG" viewBox="0 0 600 330" role="img" aria-label="키워드 연결망: 함께 나온 키워드끼리 선으로 이었어요">${g.e.map(([a,b,w])=>`<line x1="${P[a].x.toFixed(1)}" y1="${P[a].y.toFixed(1)}" x2="${P[b].x.toFixed(1)}" y2="${P[b].y.toFixed(1)}" stroke="${NCOL[g.n[a][2]%6]}" stroke-opacity="${on(a)&&on(b)?Math.min(.55,.12+w*.05):.04}" stroke-width="${Math.min(3,.6+w*.25)}"/>`).join('')}
+  ${g.n.map((x,i)=>{const r=4+10*Math.sqrt(x[1]/mf);return`<g opacity="${on(i)?1:.18}"><circle cx="${P[i].x.toFixed(1)}" cy="${P[i].y.toFixed(1)}" r="${r.toFixed(1)}" fill="${NCOL[x[2]%6]}"/>${r>6.5||g.hub.includes(x[0])?`<text x="${(P[i].x+r+3).toFixed(1)}" y="${(P[i].y+4).toFixed(1)}" class="${g.hub.includes(x[0])?'hb':''}">${esc(x[0])}</text>`:''}</g>`}).join('')}</svg>`;
+  const tps=`<div class="nTp"><small>주요 주제 · 함께 나오는 키워드 묶음</small>${g.tp.map((t,i)=>`<button type="button" data-ntp="${i}" aria-pressed="${tp===i}"><span>${i+1}</span>${t.map(w=>`${esc(w)}<i style="background:${NCOL[i%6]}"></i>`).join(' ')}</button>`).join('')}
+  ${g.hub.length?`<small style="margin-top:10px">핵심 키워드 · 서로 다른 주제를 가장 많이 잇는 말</small><div class="nKw">${g.hub.map(w=>`<i>${esc(w)}</i>`).join('')}</div>`:''}</div>`;
+  const pool=NEWS.arts.filter(a=>sc==='all'||a[4].includes(sc)),T=tp>=0?g.tp[tp]:null;
+  const L=T?pool.filter(a=>a[6].filter(w=>T.includes(w)).length>=Math.min(2,T.length)):pool;
+  return head+`<div class="nWrap"><div>${svg}</div>${tps}</div><div class="nList"><small>${T?`주제 ${tp+1} 기사`:'최근 기사'}</small>${L.slice(0,5).map(art).join('')||'<p class="nt">해당 기사가 없어요.</p>'}</div>`+foot}
 // ── 정문: 내 구단 · 내 관심 선수 (설정은 이 브라우저에 저장) ──
-const MYW={team:['MY TEAM','내 구단',3],players:['MY PLAYERS','내 관심 선수',6],news:['NEWS','내 소식',3],metric:['PINNED METRIC','내 지표 핀',3],clutch:['CLUTCH','내 선수의 승부처',3],sched:['THIS WEEK','내 구단 이번 주 일정',3]};
+const MYW={team:['MY TEAM','내 구단',3],players:['MY PLAYERS','내 관심 선수',6],news:['NEWS','내 소식',6],metric:['PINNED METRIC','내 지표 핀',3],clutch:['CLUTCH','내 선수의 승부처',3],sched:['THIS WEEK','내 구단 이번 주 일정',3]};
 const MYDEF=['team','players','news','metric','clutch','sched'];
 const myN=v=>v==null?'–':String(v),mySg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(2);
 const MYM=[['타율','AVG',f3,'안타를 타수로 나눈 값'],['출루율','OBP',f3,'타석에서 베이스에 나간 비율'],['장타율','SLG',f3,'타수당 얻은 평균 루타 수'],['OPS','OPS',f3,'출루율과 장타율을 더한 값'],['wRC+','wRCp',myN,'리그 평균을 100으로 놓은 득점 생산력'],['WPA','WPA',mySg,'타석마다 팀 승리 확률을 움직인 만큼을 더한 값(2024시즌부터)'],['WAR','WAR',fW,'대체 선수보다 팀에 더한 승리 수'],['홈런','HR',myN,'시즌 누적 홈런'],['타점','RBI',myN,'주자를 불러들인 횟수']];
@@ -874,7 +920,7 @@ function myV(){
       return`<div class="myP">${recs.map(({R,y,h,p,isP})=>{const r=isP?p:h;
         const c=isP?[['ERA',f2(p.ERA)],['WPA',mySg(p.WPA)],['WAR',fW(p.WAR)]]:[['OPS',f3(h.OPS)],['WPA',mySg(h.WPA)],['WAR',fW(h.WAR)]];
         return`<div class="pc"><div class="top"><button type="button" class="pn" data-p="${esc(R.k)}">${esc(R.n)}</button><span>${esc(TNy(r.t,y))} · ${isP?'투수':esc(h.POS||'타자')} · ${y}</span></div><div class="st3">${c.map(([l,v])=>`<div><small class="${l==='WPA'?'w':''}">${l}</small><b>${v}</b></div>`).join('')}</div></div>`}).join('')}</div>`},
-    news(){return'<div class="myEmpty"><b>준비 중</b><br>기사 출처가 정해지면 내 구단·관심 선수 기사에서 키워드를 뽑아, 함께 나오는 키워드끼리 주제로 묶어 보여 드릴 예정이에요.</div>'},
+    news(){return newsBody(team&&codes.includes(team)?team:'')},
     metric(){const mi=store.get('myMetric',3),M=MYM[mi]||MYM[3],hs=recs.filter(x=>x.h&&!x.isP);
       return`<div class="myM">${MYM.map((m,i)=>`<button type="button" data-mm="${i}" aria-pressed="${M===m}">${m[0]}</button>`).join('')}</div>
       <div class="myL" style="margin-top:12px">${hs.length?hs.map(x=>`<div><span>${esc(x.R.n)} <small>${x.y}</small></span><b>${M[2](x.h[M[1]])}</b></div>`).join(''):'<div><small>관심 선수 중 타자가 없어요</small></div>'}</div><p class="nt">${M[0]}: ${M[3]}.</p>`},
@@ -898,6 +944,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('#my button');if(
   if(d.mt)store.set('myTeam',store.get('myTeam','')===d.mt?'':d.mt);
   else if(d.add){if(!favs.includes(d.add)){favs=[...favs,d.add];store.set('favs',favs)}}
   else if(d.mm)store.set('myMetric',+d.mm);
+  else if(d.nt){store.set('myNewsTab',d.nt);store.set('myNewsTp',-1)}
+  else if(d.ntp!=null)store.set('myNewsTp',store.get('myNewsTp',-1)===+d.ntp?-1:+d.ntp);
   else if(d.hd)store.set('myHidden',[...store.get('myHidden',[]),d.hd]);
   else if(d.rs)store.set('myHidden',store.get('myHidden',[]).filter(x=>x!==d.rs));
   else if(d.mv){const[id,dir]=d.mv.split('|'),hid=store.get('myHidden',[]),o=myOrd(),vis=o.filter(x=>!hid.includes(x)),j=vis.indexOf(id)+(+dir);if(j<0||j>=vis.length)return;const a=o.indexOf(id),b=o.indexOf(vis[j]);[o[a],o[b]]=[o[b],o[a]];store.set('myOrder',o)}
