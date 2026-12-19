@@ -234,7 +234,14 @@ details summary{cursor:pointer;font-weight:600}
 .nTp button span{font:700 12px "Space Grotesk";color:var(--mute);margin-right:2px}.nTp button i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:2px}
 .nTp button[aria-pressed=true]{border-color:#FF5A6B;box-shadow:inset 0 0 0 1px #FF5A6B}
 .nKw{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}.nKw i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.nList{margin-top:12px}.nA{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.nA span{display:block;font-weight:600;line-height:1.45}.nA small{color:var(--mute);font-size:12.5px}.nA:hover span{text-decoration:underline}
+.nList{margin-top:12px}
+.nwT{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.nwT>button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
+.nwT>button i{flex:none;width:8px;height:8px;border-radius:2px}.nwT>button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nwT>button small{font:700 12px "Space Grotesk";color:var(--mute)}.nwT>button[aria-expanded=true]{border-color:#FF5A6B}
+.nwA{padding:0 4px 4px}.nA.sm{padding:8px 0}.nA.sm span{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nTabs.sm{margin-bottom:4px}.nwF{display:flex;gap:6px;margin-top:10px}.nwF .pn{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.myW.half .nList{margin-top:4px}.nA{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.nA span{display:block;font-weight:600;line-height:1.45}.nA small{color:var(--mute);font-size:12.5px}.nA:hover span{text-decoration:underline}
 @media(max-width:900px){.nWrap{grid-template-columns:minmax(0,1fr)}}
 /* ── 정문(내 구단·내 선수) ── */
 body.dk{--bg:#0B1626;--panel:#101E32;--ink:#F4F1EA;--mute:#A9B4C4;--line:#22344F;--soft:#16263D;--ghost:#2A3F5F;--sh:none;--skyInk:#8FB0DD;--redInk:#FF5A6B}
@@ -1036,6 +1043,21 @@ const myRecs=()=>favs.map(myRec).filter(x=>x.h||x.p);
 // 절반 크기 위젯: 간략 보기
 const myMiniL=(rows,empty)=>rows.length?`<div class="myMini">${rows.join('')}</div>`:`<div class="myEmpty sm">${empty}</div>`;
 const myMiniR=(n,v,sub,hot,k)=>`<div><span>${k?`<button type="button" class="pn" data-p="${esc(k)}">${esc(n)}</button>`:esc(n)}${sub?` <small>${esc(sub)}</small>`:''}</span><b class="${hot?'hot':''}">${v}</b></div>`;
+// 뉴스 위젯 나눔: 키워드 지도(넓게 전용) · 오늘의 주제 · 최근 헤드라인 · 관심 선수 소식
+const nwWait=sm=>NEWS===null?(newsLoad(),`<div class="myEmpty${sm?' sm':''}">불러오는 중…</div>`):(!NEWS||!NEWS.arts||!NEWS.arts.length)?`<div class="myEmpty${sm?' sm':''}">첫 수집 전</div>`:'';
+const nwArt=(a,sm)=>`<a class="nA${sm?' sm':''}" href="${esc(a[1])}" target="_blank" rel="noopener noreferrer"><span>${esc(a[0])}</span><small>${esc(a[2])}${sm?'':' · '+esc(a[3])}</small></a>`;
+let nwOpen=-1;
+function nwTopics(o){const w=nwWait(o.half);if(w)return w;const team=myTeam(),g=(team&&NEWS.g[team])||NEWS.g.all;if(!g||!g.tp||!g.tp.length)return'<div class="myEmpty sm">주제를 뽑을 만큼 기사가 많지 않아요.</div>';
+  const pool=NEWS.arts.filter(a=>!(team&&NEWS.g[team])||a[4].includes(team)),hit=T=>pool.filter(a=>a[6].filter(x=>T.includes(x)).length>=Math.min(2,T.length));
+  const L=g.tp.filter(t=>hit(t).length).slice(0,o.half?3:5);if(!L.length)return'<div class="myEmpty sm">주제를 뽑을 만큼 기사가 많지 않아요.</div>';
+  return`<p class="mnS">${team&&NEWS.g[team]?esc(TN(team))+' 기사':'리그 기사'} · 최근 ${NEWS.days}일</p><div class="nwT">${L.map((t,i)=>{const op=nwOpen===i,A=hit(t);return`<button type="button" data-nwt="${i}" aria-expanded="${op}"><i style="background:${NCOL[i%6]}"></i><span>${t.slice(0,o.half?3:4).map(esc).join(' · ')}</span><small>${A.length}</small></button>${op?`<div class="nwA">${A.slice(0,3).map(a=>nwArt(a,1)).join('')||'<p class="nt">해당 기사가 없어요.</p>'}</div>`:''}`}).join('')}</div>`}
+function nwHeads(o){const w=nwWait(o.half);if(w)return w;const team=myTeam(),tab=team?store.get('myHeadTab','all'):'all';
+  const L=NEWS.arts.filter(a=>tab==='all'||a[4].includes(team));
+  return(team?`<div class="nTabs sm"><button type="button" data-hl="all" aria-pressed="${tab==='all'}">리그</button><button type="button" data-hl="team" aria-pressed="${tab!=='all'}">${esc(TN(team))}</button></div>`:'')+(L.length?`<div class="nList">${L.slice(0,o.half?4:6).map(a=>nwArt(a,o.half)).join('')}</div>`:'<div class="myEmpty sm">최근 기사가 없어요.</div>')}
+function nwFav(o){const w=nwWait(o.half);if(w)return w;if(!favs.length)return'<div class="myEmpty sm">관심 선수를 추가하면 그 선수가 나온 기사만 모아 보여 드려요.</div>';
+  const L=NEWS.arts.filter(a=>a[5].some(k=>favs.includes(k)));if(!L.length)return`<div class="myEmpty sm">최근 ${NEWS.days}일 동안 관심 선수 소식이 없어요.</div>`;
+  const nm=k=>{const R=playerRecs(k);return R&&R.n||''};
+  return`<div class="nList">${L.slice(0,o.half?3:6).map(a=>`<div class="nwF">${a[5].filter(k=>favs.includes(k)).slice(0,2).map(k=>`<button type="button" class="pn" data-p="${esc(k)}">${esc(nm(k))}</button>`).join('')}</div>`+nwArt(a,o.half)).join('')}</div>`}
 function newsMini(team){
   if(NEWS===null){newsLoad();return'<div class="myEmpty sm">불러오는 중…</div>'}
   if(!NEWS||!NEWS.arts||!NEWS.arts.length)return'<div class="myEmpty sm">첫 수집 전</div>';
@@ -1060,7 +1082,10 @@ const MYW={
     return`<div class="myAdd"><input id="myQ" type="search" placeholder="관심 선수 추가: 이름 검색" aria-label="관심 선수 추가" autocomplete="off"><div class="sugg" id="mySugg"></div></div>`+(recs.length?`<div class="myP">${recs.map(({R,y,h,p,isP})=>{const r=isP?p:h;
       const c=isP?[['ERA',f2(p.ERA)],['WPA',mySg(p.WPA)],['WAR',fW(p.WAR)]]:[['OPS',f3(h.OPS)],['WPA',mySg(h.WPA)],['WAR',fW(h.WAR)]];
       return`<div class="pc"><div class="top"><button type="button" class="pn" data-p="${esc(R.k)}">${esc(R.n)}</button><span>${esc(TNy(r.t,y))} · ${isP?'투수':esc(h.POS||'타자')} · ${y}</span></div><div class="st3">${c.map(([l,v])=>`<div><small class="${l==='WPA'?'w':''}">${l}</small><b>${v}</b></div>`).join('')}</div></div>`}).join('')}</div>`:'<div class="myEmpty">이름을 검색해 추가하거나, 기록표·선수 페이지에서 ★를 누르면 여기에 모여요.</div>')}},
-  news:{ey:'NEWS',t:'내 소식',d:'뉴스 키워드 지도 · 주제별 기사',body(o){return o.half?newsMini(myTeam()):newsBody(myTeam())}},
+  news:{ey:'NEWS MAP',t:'뉴스 키워드 지도',d:'키워드 연결망 · 주제 · 기사 (넓게 전용)',body(o){return newsBody(myTeam())}},
+  topics:{ey:'TOPICS',t:'오늘의 주제',d:'주제를 누르면 기사 3개',body:nwTopics},
+  heads:{ey:'HEADLINES',t:'최근 헤드라인',d:'기사 제목 · 리그/내 구단',body:nwHeads},
+  favnews:{ey:'PLAYER NEWS',t:'관심 선수 소식',d:'관심 선수가 나온 기사만',body:nwFav},
   metric:{ey:'PINNED METRIC',t:'내 지표 핀',d:'타자·투수 지표를 골라 관심 선수 비교',body:o=>o.half?metricMini():myMetricBody(o)},
   clutch:{ey:'CLUTCH',t:'내 선수의 승부처',d:'관심 선수 시즌 WPA 순위',body(oo){const L=myRecs().map(x=>({x,w:x.isP?x.p.WPA:x.h.WPA})).filter(o=>o.w!=null).sort((a,b)=>b.w-a.w);
     if(oo.half)return myMiniL(L.slice(0,5).map(o=>myMiniR(o.x.R.n,mySg(o.w),'WPA',o.w>0,o.x.R.k)),'관심 선수가 없어요.');
@@ -1220,16 +1245,17 @@ function aboutV(){$('v-about').innerHTML=`<article class="legal"><h2>지표 안�
 <h3>종합</h3><ul><li><b>WAR</b>: 타격·주루·수비(투수는 실점 억제)로 만든 득점 가치를 그해 리그의 1승당 득점으로 나눠 승리 수로 바꾼 값이에요.</li><li><b>WPA</b>: 다음 스포츠 문자중계에 나오는 타석 전후 승리 확률의 변화를 선수별로 더한 값이에요(2024년 이후). 승리 확률 자체는 다음 스포츠의 값이에요.</li></ul>
 <h3>예상·추정 정보</h3><ul><li><b>2027 예상 라인업·로테이션·마무리</b>: 2026 기록, 실제 출전 포지션·타순, 이동 현황을 바탕으로 한 예상이에요. 구단의 공식 발표가 아니고, *가 붙은 자리는 바뀔 가능성이 커요.</li><li><b>스토브리그 계약·이적</b>: 구단 발표와 언론 보도를 바탕으로 해요. 확정되지 않은 내용은 미계약·미정으로 표시해요. 오류 제보 창구는 준비 중이에요.</li><li><b>뉴스 키워드 지도</b>: 언론사 RSS의 기사 제목과 요약만으로 키워드를 뽑아 묶은 결과예요. 기사 본문은 저장하지 않아요.</li></ul>
 </article>`}
-const MYDEF={feat:'team',order:['yday','players','stove','news','metric','best','today','clutch','sched']};
-const MYHALF={team:1,clutch:1,sched:1,best:1,today:1,rank:1,rival:1,similar:1,career:1,radar:1};
-const myHalf=id=>{const m=store.get('mySize',{});return id in m?m[id]==='half':!!MYHALF[id]};
-function myLay(){let f=store.get('myFeat',MYDEF.feat),o=store.get('myOrder',MYDEF.order);if(f&&!MYW[f])f='';o=o.filter((x,i)=>MYW[x]&&x!==f&&o.indexOf(x)===i);return{f,o,off:Object.keys(MYW).filter(x=>x!==f&&!o.includes(x))}}
+const MYDEF={feat:'team',order:['yday','players','stove','topics','heads','metric','best','today','clutch','sched']};
+const MYFULL={news:1};// 넓게 전용
+const MYHALF={topics:1,heads:1,favnews:1,team:1,clutch:1,sched:1,best:1,today:1,rank:1,rival:1,similar:1,career:1,radar:1};
+const myHalf=id=>{if(MYFULL[id])return false;const m=store.get('mySize',{});return id in m?m[id]==='half':!!MYHALF[id]};
+function myLay(){let f=store.get('myFeat',MYDEF.feat),o=store.get('myOrder',MYDEF.order);if(!store.get('myNewsSplit',false)){store.set('myNewsSplit',true);const i=o.indexOf('news');if(i>=0&&f!=='news'){o=[...o.slice(0,i),'topics','heads',...o.slice(i+1)];store.set('myOrder',o)}}if(f&&!MYW[f])f='';o=o.filter((x,i)=>MYW[x]&&x!==f&&o.indexOf(x)===i);return{f,o,off:Object.keys(MYW).filter(x=>x!==f&&!o.includes(x))}}
 const mySave=(f,o)=>{store.set('myFeat',f);store.set('myOrder',o)};
 function myTeamBox(){const t=myTeam(),Y=myY(),box=$('myTeamS');if(!box||!D)return;
   box.innerHTML=t?`<small>내 구단</small><div class="row"><i style="background:${TC(t)}"></i><b>${esc(TN(t)||D.teams[t].n)}</b><button type="button" data-pickteam>바꾸기</button></div>`:`<small>내 구단</small><button type="button" class="go" data-pickteam>응원 구단 고르기</button>`}
 function myV(){
   const Y=myY(),team=myTeam(),dark=store.get('myTheme','dark')==='dark',{f,o,off}=myLay(),codes=D.st[Y].map(r=>r[1]);
-  const ctl=(id,big)=>myEd?`<div class="ctl">${big?`<button type="button" data-down="${id}">내리기</button>`:`<button type="button" data-mv="${id}|-1" aria-label="${MYW[id].t} 위로">↑</button><button type="button" data-mv="${id}|1" aria-label="${MYW[id].t} 아래로">↓</button><button type="button" data-sz="${id}">${myHalf(id)?'넓게':'절반'}</button><button type="button" data-feat="${id}">크게</button>`}<button type="button" class="hd" data-hd="${id}">숨김</button></div>`:'';
+  const ctl=(id,big)=>myEd?`<div class="ctl">${big?`<button type="button" data-down="${id}">내리기</button>`:`<button type="button" data-mv="${id}|-1" aria-label="${MYW[id].t} 위로">↑</button><button type="button" data-mv="${id}|1" aria-label="${MYW[id].t} 아래로">↓</button>${MYFULL[id]?'':`<button type="button" data-sz="${id}">${myHalf(id)?'넓게':'절반'}</button>`}<button type="button" data-feat="${id}">크게</button>`}<button type="button" class="hd" data-hd="${id}">숨김</button></div>`:'';
   const pick=(!team||myPick)?`<div class="myHero myPickH"><div style="flex:1 1 360px;min-width:0"><p class="ey">나만의 KBO 데이터 분석</p><h2>먼저 <em>응원 구단</em>을 골라 주세요.</h2><p class="d">한 번만 고르면 돼요. 나중에 왼쪽 메뉴(휴대폰은 더보기)에서 바꿀 수 있어요.</p></div>
     <div class="pk"><div class="myChips">${codes.map(c=>`<button type="button" data-mt="${c}" aria-pressed="${c===team}"><i style="background:${TC(c)}"></i>${esc(TNy(c,Y))}</button>`).join('')}</div>${team?'<button type="button" class="skip" data-mt="">그대로 두기</button>':''}</div></div>`:'';
   const feat=f?`<section class="myHero myFeat"><div class="wh"><div><p class="ey">${MYW[f].ey}</p><h2>${MYW[f].t}</h2></div>${ctl(f,1)}</div><div class="fb">${MYW[f].body({big:1})}</div></section>`:(myEd?'<div class="myEmpty" style="margin-bottom:16px">타이틀 위젯이 비어 있어요. 아래 위젯의 "크게"를 누르면 여기로 올라와요.</div>':'');
@@ -1256,6 +1282,8 @@ document.addEventListener('click',e=>{
   else if(d.mpick!=null)myMPick=!myMPick;
   else if(d.nt){store.set('myNewsTab',d.nt);store.set('myNewsTp',-1)}
   else if(d.ntp!=null)store.set('myNewsTp',store.get('myNewsTp',-1)===+d.ntp?-1:+d.ntp);
+  else if(d.nwt!=null)nwOpen=nwOpen===+d.nwt?-1:+d.nwt;
+  else if(d.hl)store.set('myHeadTab',d.hl);
   else if(d.hd)mySave(f===d.hd?'':f,o.filter(x=>x!==d.hd));
   else if(d.addW)mySave(f,[...o,d.addW]);
   else if(d.feat)mySave(d.feat,[...(f?[f]:[]),...o.filter(x=>x!==d.feat)]);
