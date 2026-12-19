@@ -274,6 +274,21 @@ body.dk .myW{border:1px solid var(--line)}
 .myFoot{margin:28px 0 0;color:var(--mute);font-size:14px;line-height:1.8}.myFoot a{color:var(--skyInk);font-weight:700}
 @media(max-width:760px){.myG{grid-template-columns:minmax(0,1fr)}.myW.s3,.myW.s6{grid-column:auto}.myHero{padding:22px 18px}.myTools{justify-content:stretch}.myTools button{flex:1}}
 
+
+.mpTop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.mpTop button,.mpDone{font:inherit;cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:13.5px;font-weight:700}
+.mpTop button[aria-pressed=true]{border-color:#FF5A6B}
+.mpPick{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px dashed var(--mute);border-radius:14px;margin-bottom:14px}.mpPick small{color:var(--mute);font-size:12.5px}.mpDone{align-self:flex-start;background:#FF5A6B;border-color:#FF5A6B;color:#0B1626}
+.mpChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mpChips button{font:inherit;cursor:pointer;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.mpChips button span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#0B1626;color:#F4F1EA;font:700 11px "Space Grotesk"}
+.mpChips button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}.mpChips button[aria-pressed=true] span{background:#FF5A6B;color:#0B1626}.mpChips button:disabled{opacity:.35;cursor:not-allowed}
+.mpB{margin-top:10px}.mpH{margin:0 0 4px;font:700 12px "Space Grotesk","Noto Sans KR";letter-spacing:.12em;color:var(--mute)}
+.mpR{display:grid;grid-template-columns:minmax(84px,1.1fr) repeat(4,minmax(0,1fr));gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.mpN .pn{font:inherit;font-weight:800;font-size:15px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left}.mpN small{display:block;color:var(--mute);font-size:11.5px}
+.mpC{min-width:0}.mpC small{display:block;color:var(--mute);font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mpC b{display:block;font:700 18px "Space Grotesk","Noto Sans KR";line-height:1.25}
+.mpC i{display:block;height:6px;border-radius:3px;background:var(--line);margin:5px 0 3px;overflow:hidden}.mpC i em{display:block;height:100%;border-radius:3px}.mpC small.pr{font-size:10.5px}
+.myFeat .mpC b{font-size:clamp(20px,2.4vw,28px)}.myFeat .mpR{gap:16px}.myFeat .mpC i{height:8px}
+.nt .lg{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
+@media(max-width:520px){.mpR{grid-template-columns:repeat(2,minmax(0,1fr))}.mpN{grid-column:1/-1}}
 /* 정문 v2: 타이틀 위젯 · 왼쪽 메뉴 내 구단 · 위젯 추가 */
 .myTeamS{margin:14px 6px 0;padding:12px;border-radius:12px;background:rgb(255 255 255/.06)}.myTeamS small{display:block;font-size:11.5px;color:#8FA0B8;font-weight:600;margin-bottom:6px}
 .myTeamS .row{display:flex;align-items:center;gap:8px}.myTeamS .row i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1.5px #F4F1EA}.myTeamS .row b{color:#fff;flex:1}
@@ -937,13 +952,29 @@ const MYW={
       const c=isP?[['ERA',f2(p.ERA)],['WPA',mySg(p.WPA)],['WAR',fW(p.WAR)]]:[['OPS',f3(h.OPS)],['WPA',mySg(h.WPA)],['WAR',fW(h.WAR)]];
       return`<div class="pc"><div class="top"><button type="button" class="pn" data-p="${esc(R.k)}">${esc(R.n)}</button><span>${esc(TNy(r.t,y))} · ${isP?'투수':esc(h.POS||'타자')} · ${y}</span></div><div class="st3">${c.map(([l,v])=>`<div><small class="${l==='WPA'?'w':''}">${l}</small><b>${v}</b></div>`).join('')}</div></div>`}).join('')}</div>`:'<div class="myEmpty">이름을 검색해 추가하거나, 기록표·선수 페이지에서 ★를 누르면 여기에 모여요.</div>')}},
   news:{ey:'NEWS',t:'내 소식',d:'뉴스 키워드 지도 · 주제별 기사',body(){return newsBody(myTeam())}},
-  metric:{ey:'PINNED METRIC',t:'내 지표 핀',d:'지표 하나를 골라 관심 타자 비교',body(){const mi=store.get('myMetric',3),M=MYM[mi]||MYM[3],hs=myRecs().filter(x=>x.h&&!x.isP);
-    return`<div class="myM">${MYM.map((m,i)=>`<button type="button" data-mm="${i}" aria-pressed="${M===m}">${m[0]}</button>`).join('')}</div>
-    <div class="myL" style="margin-top:12px">${hs.length?hs.map(x=>`<div><span>${esc(x.R.n)} <small>${x.y}</small></span><b>${M[2](x.h[M[1]])}</b></div>`).join(''):'<div><small>관심 선수 중 타자가 없어요</small></div>'}</div><p class="nt">${M[0]}: ${M[3]}.</p>`}},
+  metric:{ey:'PINNED METRIC',t:'내 지표 핀',d:'타자·투수 지표를 골라 관심 선수 비교',body:o=>myMetricBody(o)},
   clutch:{ey:'CLUTCH',t:'내 선수의 승부처',d:'관심 선수 시즌 WPA 순위',body(){const L=myRecs().map(x=>({x,w:x.isP?x.p.WPA:x.h.WPA})).filter(o=>o.w!=null).sort((a,b)=>b.w-a.w);
     return L.length?`<div class="myL">${L.map(o=>`<div><span>${esc(o.x.R.n)} <small>${o.x.y} 시즌 WPA</small></span><b class="${o.w>0?'hot':''}">${mySg(o.w)}</b></div>`).join('')}</div><p class="nt">WPA는 타석(투수는 상대 타석)마다 팀 승리 확률을 움직인 만큼을 더한 값이에요. 장면별 승부처는 준비 중이에요.</p>`:'<div class="myEmpty">관심 선수를 추가하면 시즌 WPA 순으로 보여 드려요.</div>'}},
   sched:{ey:'THIS WEEK',t:'내 구단 이번 주 일정',d:'2027 일정 발표 후 채워짐',body(){const t=myTeam();return`<div class="myEmpty"><b>개막 전</b><br>2027 정규시즌 일정이 발표되면 ${t?esc(TF(t,myY()))+'의 ':''}이번 주 경기가 여기에 나와요.</div>`}}
 };
+// 지표 핀: 타자·투수 지표를 각각 최대 MYMAX개 골라, 관심 선수의 값과 리그 안 위치(백분위)를 막대로
+const MYMAX=4,myPc=v=>v==null||!isFinite(v)?'–':(v*100).toFixed(1)+'%',myInt=v=>v==null?'–':String(Math.round(v));
+const MYMH=[['OPS','OPS',f3],['wRC+','wRCp',myInt],['WAR','WAR',fW],['WPA','WPA',mySg],['타율','AVG',f3],['출루율','OBP',f3],['장타율','SLG',f3],['wOBA','wOBA',f3],['ISO','ISO',f3],['BABIP','BABIP',f3],['BB%','BBp',myPc],['K%','Kp',myPc,1],['홈런','HR',myInt],['타점','RBI',myInt],['안타','H',myInt],['득점','R',myInt],['oWAR','oWAR',fW],['dWAR','dWAR',fW],['타석','PA',myInt]];
+const MYMP=[['ERA','ERA',f2,1],['FIP','FIP',f2,1],['WHIP','WHIP',f2,1],['WAR','WAR',fW],['WPA','WPA',mySg],['K%','Kp',myPc],['BB%','BBp',myPc,1],['K-BB%','KBB',myPc],['탈삼진','SO',myInt],['이닝','OUT',v=>v==null?'–':ipS(v)],['승','W',myInt],['세이브','SV',myInt],['홀드','HLD',myInt],['피홈런','HR',myInt,1]];
+let myMPick=false;const MYPOOL={};
+function myPool(kind,y,f){const k=kind+y+f;if(k in MYPOOL)return MYPOOL[k];const L=(kind==='h'?hitters(y).filter(r=>r.PA>=150):pitchers(y).filter(r=>r.OUT>=90)).map(r=>r[f]).filter(v=>v!=null&&isFinite(v)).sort((a,b)=>a-b);return MYPOOL[k]=L}
+function myPct(kind,y,m,v){const L=myPool(kind,y,m[1]);if(v==null||!isFinite(v)||L.length<20)return null;let lo=0,hi=L.length;while(lo<hi){const md=(lo+hi)>>1;if(L[md]<v)lo=md+1;else hi=md}let lo2=lo;while(lo2<L.length&&L[lo2]===v)lo2++;const p=((lo+lo2)/2)/L.length;return m[3]?1-p:p}
+function mySel(kind){const all=kind==='h'?MYMH:MYMP,def=kind==='h'?['OPS','wRC+','WAR','WPA']:['ERA','FIP','WHIP','WAR'];const s=store.get(kind==='h'?'myMH':'myMP',def).filter(l=>all.some(m=>m[0]===l)).slice(0,MYMAX);return s.map(l=>all.find(m=>m[0]===l))}
+function myMetricBody(o){
+  const recs=myRecs(),H=recs.filter(x=>x.h&&!x.isP),P=recs.filter(x=>x.isP);
+  const pickUI=myMPick?`<div class="mpPick">${[['h','타자 지표',MYMH],['p','투수 지표',MYMP]].map(([k,l,all])=>{const sel=mySel(k).map(m=>m[0]);return`<div><small>${l} · ${sel.length}/${MYMAX}개 (누른 순서대로 왼쪽부터)</small><div class="mpChips">${all.map(m=>{const i=sel.indexOf(m[0]);return`<button type="button" data-mpk="${k}|${esc(m[0])}" aria-pressed="${i>=0}"${i<0&&sel.length>=MYMAX?' disabled':''}>${i>=0?`<span>${i+1}</span>`:''}${esc(m[0])}</button>`}).join('')}</div></div>`}).join('')}<button type="button" class="mpDone" data-mpick>다 골랐어요</button></div>`:'';
+  const block=(kind,list,label)=>{const M=mySel(kind);if(!M.length)return'';
+    const rows=list.map(x=>{const r=kind==='h'?x.h:x.p;return`<div class="mpR"><div class="mpN"><button type="button" class="pn" data-p="${esc(x.R.k)}">${esc(x.R.n)}</button><small>${esc(TNy(r.t,x.y))} · ${x.y}</small></div>${M.map(m=>{const v=r[m[1]],p=myPct(kind,x.y,m,v),c=p==null?'var(--ghost)':p>=.8?'#FF5A6B':p>=.5?'#E9B949':p>=.2?'#8FB0DD':'#5A6B85';
+      return`<div class="mpC" title="${esc(m[0])} ${p==null?'':'· 리그 상위 '+Math.max(1,Math.round((1-p)*100))+'%'}"><small>${esc(m[0])}</small><b>${m[2](v)}</b><i><em style="width:${p==null?0:Math.max(4,p*100).toFixed(0)}%;background:${c}"></em></i><small class="pr">${p==null?'표본 적음':'상위 '+Math.max(1,Math.round((1-p)*100))+'%'}</small></div>`}).join('')}</div>`}).join('');
+    return`<div class="mpB"><p class="mpH">${label}</p>${list.length?rows:`<div class="myEmpty">관심 선수 중 ${label.slice(0,2)}가 없어요.</div>`}</div>`};
+  return`<div class="mpTop"><span class="nt" style="margin:0">막대 = 같은 시즌 리그 안 위치 (타자 150타석, 투수 30이닝 이상과 비교)</span><button type="button" data-mpick aria-pressed="${myMPick}">${myMPick?'닫기':'지표 고르기'}</button></div>${pickUI}`
+    +(recs.length?block('h',H,'타자')+block('p',P,'투수'):'<div class="myEmpty">관심 선수를 추가하면 고른 지표로 비교해 드려요.</div>')
+    +`<p class="nt"><span class="lg" style="background:#FF5A6B"></span>상위 20% <span class="lg" style="background:#E9B949"></span>상위 50% <span class="lg" style="background:#8FB0DD"></span>하위 50% <span class="lg" style="background:#5A6B85"></span>하위 20% · ERA·FIP·WHIP·K%(타자)처럼 낮을수록 좋은 지표는 뒤집어 계산</p>`}
 const MYDEF={feat:'team',order:['players','news','metric','clutch','sched']};
 function myLay(){let f=store.get('myFeat',MYDEF.feat),o=store.get('myOrder',MYDEF.order);if(f&&!MYW[f])f='';o=o.filter((x,i)=>MYW[x]&&x!==f&&o.indexOf(x)===i);return{f,o,off:Object.keys(MYW).filter(x=>x!==f&&!o.includes(x))}}
 const mySave=(f,o)=>{store.set('myFeat',f);store.set('myOrder',o)};
@@ -970,7 +1001,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('#my button');if(!t||t.classList.contains('pn'))return;const d=t.dataset,{f,o}=myLay();
   if(d.mt!=null){if(d.mt)store.set('myTeam',d.mt);myPick=false}
   else if(d.add){if(!favs.includes(d.add)){favs=[...favs,d.add];store.set('favs',favs)}}
-  else if(d.mm)store.set('myMetric',+d.mm);
+  else if(d.mpk){const[k,l]=d.mpk.split('|'),key=k==='h'?'myMH':'myMP',cur=mySel(k).map(m=>m[0]);store.set(key,cur.includes(l)?cur.filter(x=>x!==l):cur.length<MYMAX?[...cur,l]:cur)}
+  else if(d.mpick!=null)myMPick=!myMPick;
   else if(d.nt){store.set('myNewsTab',d.nt);store.set('myNewsTp',-1)}
   else if(d.ntp!=null)store.set('myNewsTp',store.get('myNewsTp',-1)===+d.ntp?-1:+d.ntp);
   else if(d.hd)mySave(f===d.hd?'':f,o.filter(x=>x!==d.hd));
