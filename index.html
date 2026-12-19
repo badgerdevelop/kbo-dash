@@ -273,6 +273,25 @@ body.dk .myW{border:1px solid var(--line)}
 .myEmpty{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:14px;line-height:1.6}.myEmpty b{color:var(--ink)}
 .myFoot{margin:28px 0 0;color:var(--mute);font-size:14px;line-height:1.8}.myFoot a{color:var(--skyInk);font-weight:700}
 @media(max-width:760px){.myG{grid-template-columns:minmax(0,1fr)}.myW.s3,.myW.s6{grid-column:auto}.myHero{padding:22px 18px}.myTools{justify-content:stretch}.myTools button{flex:1}}
+
+/* 정문 v2: 타이틀 위젯 · 왼쪽 메뉴 내 구단 · 위젯 추가 */
+.myTeamS{margin:14px 6px 0;padding:12px;border-radius:12px;background:rgb(255 255 255/.06)}.myTeamS small{display:block;font-size:11.5px;color:#8FA0B8;font-weight:600;margin-bottom:6px}
+.myTeamS .row{display:flex;align-items:center;gap:8px}.myTeamS .row i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1.5px #F4F1EA}.myTeamS .row b{color:#fff;flex:1}
+.myTeamS button{font:inherit;cursor:pointer;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #2A3F5F;background:transparent;color:#E9E5DC;font-size:13px;font-weight:700}.myTeamS .go{width:100%;background:var(--red);border-color:var(--red);color:#fff;min-height:40px}
+.myHero .skip{margin-top:10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #2A3F5F;background:transparent;color:#A9B4C4;font:inherit;font-size:13px;cursor:pointer}
+.myFeat{display:block;align-items:initial}.myFeat .wh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:16px}.myFeat .ey{margin:0 0 6px}
+.myFeat{--ink:#F4F1EA;--mute:#A9B4C4;--line:#22344F;--soft:#12233A;--panel:#0B1626;--redInk:#FF5A6B;--skyInk:#8FB0DD}
+.myFeat .myTeamN{font-size:clamp(30px,4vw,46px);margin-bottom:18px}.myFeat .myTeamN a{color:inherit;text-decoration:none}
+.myFeat .myK{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px}.myFeat .myK b{font-size:clamp(26px,3vw,36px)}.myFeat .myK b.sm{font-size:clamp(18px,2vw,22px)}
+.myFeat .ctl button{color:#F4F1EA;border-color:#2A3F5F}
+.myK b.sm{font-size:17px}.myTeamN a{color:inherit;text-decoration:none}
+.myG{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))!important}.myW{grid-column:auto!important}
+.myW .ctl,.myFeat .ctl{flex-wrap:wrap;justify-content:flex-end}.myW .ctl button,.myFeat .ctl button{padding:0 10px}
+.myEdit{flex-direction:column;align-items:stretch}.myEdit .addL{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.myEdit .addL small{grid-column:1/-1;color:var(--mute)}
+.myEdit .addL button{border-radius:12px;text-align:left;padding:10px 14px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:var(--panel)}.myEdit .addL button span{font-weight:400;color:var(--mute);font-size:12.5px}
+.myEdit .rst{align-self:flex-start;border-color:var(--mute)!important;color:var(--mute)!important}
+.myMore{margin-top:16px;width:100%;min-height:48px;border-radius:14px;border:1px dashed var(--mute);background:transparent;color:var(--mute);font:inherit;font-weight:700;cursor:pointer}
+.myAdd{margin:0 0 12px}.myW .myAdd input,.myFeat .myAdd input{background:var(--soft);border-color:var(--line);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -304,6 +323,7 @@ body.dk .myW{border:1px solid var(--line)}
     <a href="#pre27" class="soon"><svg class="i"><use href="#i-cal"/></svg>시범경기<em>준비 중</em></a>
     <a href="#reg27" class="soon"><svg class="i"><use href="#i-cal"/></svg>정규시즌<em>준비 중</em></a>
   </nav>
+  <div class="myTeamS" id="myTeamS"></div>
   <button type="button" class="inst" id="inst" aria-describedby="instHelp"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Windows 앱 설치</button>
   <p class="instHelp" id="instHelp" hidden></p>
   <div class="foot" id="foot">KBO 기록실 데이터</div>
@@ -895,62 +915,71 @@ function newsBody(team){
   const pool=NEWS.arts.filter(a=>sc==='all'||a[4].includes(sc)),T=tp>=0?g.tp[tp]:null;
   const L=T?pool.filter(a=>a[6].filter(w=>T.includes(w)).length>=Math.min(2,T.length)):pool;
   return head+`<div class="nWrap"><div>${svg}</div>${tps}</div><div class="nList"><small>${T?`주제 ${tp+1} 기사`:'최근 기사'}</small>${L.slice(0,5).map(art).join('')||'<p class="nt">해당 기사가 없어요.</p>'}</div>`+foot}
-// ── 정문: 내 구단 · 내 관심 선수 (설정은 이 브라우저에 저장) ──
-const MYW={team:['MY TEAM','내 구단',3],players:['MY PLAYERS','내 관심 선수',6],news:['NEWS','내 소식',6],metric:['PINNED METRIC','내 지표 핀',3],clutch:['CLUTCH','내 선수의 승부처',3],sched:['THIS WEEK','내 구단 이번 주 일정',3]};
-const MYDEF=['team','players','news','metric','clutch','sched'];
+// ── 정문: 타이틀 위젯 1개(크게) + 일반 위젯(추가·숨김·순서) · 설정은 이 브라우저에 저장 ──
+// 새 위젯은 MYW에 한 줄 추가: id:{ey, t(제목), d(추가 목록 설명), body(o)} — o.big이면 타이틀 위젯으로 크게 그림
 const myN=v=>v==null?'–':String(v),mySg=v=>v==null?'–':(v>0?'+':'')+v.toFixed(2);
 const MYM=[['타율','AVG',f3,'안타를 타수로 나눈 값'],['출루율','OBP',f3,'타석에서 베이스에 나간 비율'],['장타율','SLG',f3,'타수당 얻은 평균 루타 수'],['OPS','OPS',f3,'출루율과 장타율을 더한 값'],['wRC+','wRCp',myN,'리그 평균을 100으로 놓은 득점 생산력'],['WPA','WPA',mySg,'타석마다 팀 승리 확률을 움직인 만큼을 더한 값(2024시즌부터)'],['WAR','WAR',fW,'대체 선수보다 팀에 더한 승리 수'],['홈런','HR',myN,'시즌 누적 홈런'],['타점','RBI',myN,'주자를 불러들인 횟수']];
-let myEd=false;
+let myEd=false,myPick=false;
 const myY=()=>Math.max(...D.seasons.filter(y=>D.st[y]&&D.st[y].length));
-const myOrd=()=>{const o=store.get('myOrder',MYDEF).filter(x=>MYW[x]);MYDEF.forEach(x=>{if(!o.includes(x))o.push(x)});return o};
+const myTeam=()=>{const t=store.get('myTeam','');return t&&D.st[myY()].some(r=>r[1]===t)?t:''};
 function myRec(k){const R=playerRecs(k);const y=Math.max(0,...[...R.H,...R.P].map(r=>r.y));const h=R.H.find(x=>x.y===y),p=R.P.find(x=>x.y===y);return{R,y,h,p,isP:!!p&&(!h||p.OUT>h.PA*.6)}}
+const myRecs=()=>favs.map(myRec).filter(x=>x.h||x.p);
+const MYW={
+  team:{ey:'MY TEAM',t:'내 구단',d:'순위 · 최근 10경기 · 승률',body(o){const team=myTeam(),Y=myY();if(!team)return'<div class="myEmpty">왼쪽 메뉴에서 응원 구단을 고르면 순위와 최근 흐름이 나와요.</div>';
+    const r=D.st[Y].find(x=>x[1]===team),post=D.post[Y],fin=!!(post&&post.champ);
+    return`<p class="myTeamN"><i style="background:${TC(team)}"></i><a href="#team-${team}">${esc(TF(team,Y))}</a></p><div class="myK">
+    <div><small>${Y} ${fin?'최종 ':''}순위</small><b>${r[0]}위</b></div><div><small>승률</small><b>${f3(r[6])}</b></div>
+    <div><small>최근 10경기</small><b class="sm">${esc(r[8])}</b></div><div><small>성적</small><b class="sm">${r[3]}승 ${r[4]}패${r[5]?' '+r[5]+'무':''}</b></div>
+    ${o.big?`<div><small>오늘 경기</small><b class="sm">개막 전</b></div><div><small>막판 연속</small><b class="sm">${esc(r[9])}</b></div>`:''}</div>
+    <p class="nt">${fin?`${Y} 시즌 최종 기록이에요.`:''}${post&&post.champ===team?' 한국시리즈 우승!':''} 오늘 경기는 2027 일정이 나오면 채워져요.</p>`}},
+  players:{ey:'MY PLAYERS',t:'내 관심 선수',d:'OPS · WPA · WAR, 선수 추가',body(){const recs=myRecs();
+    return`<div class="myAdd"><input id="myQ" type="search" placeholder="관심 선수 추가: 이름 검색" aria-label="관심 선수 추가" autocomplete="off"><div class="sugg" id="mySugg"></div></div>`+(recs.length?`<div class="myP">${recs.map(({R,y,h,p,isP})=>{const r=isP?p:h;
+      const c=isP?[['ERA',f2(p.ERA)],['WPA',mySg(p.WPA)],['WAR',fW(p.WAR)]]:[['OPS',f3(h.OPS)],['WPA',mySg(h.WPA)],['WAR',fW(h.WAR)]];
+      return`<div class="pc"><div class="top"><button type="button" class="pn" data-p="${esc(R.k)}">${esc(R.n)}</button><span>${esc(TNy(r.t,y))} · ${isP?'투수':esc(h.POS||'타자')} · ${y}</span></div><div class="st3">${c.map(([l,v])=>`<div><small class="${l==='WPA'?'w':''}">${l}</small><b>${v}</b></div>`).join('')}</div></div>`}).join('')}</div>`:'<div class="myEmpty">이름을 검색해 추가하거나, 기록표·선수 페이지에서 ★를 누르면 여기에 모여요.</div>')}},
+  news:{ey:'NEWS',t:'내 소식',d:'뉴스 키워드 지도 · 주제별 기사',body(){return newsBody(myTeam())}},
+  metric:{ey:'PINNED METRIC',t:'내 지표 핀',d:'지표 하나를 골라 관심 타자 비교',body(){const mi=store.get('myMetric',3),M=MYM[mi]||MYM[3],hs=myRecs().filter(x=>x.h&&!x.isP);
+    return`<div class="myM">${MYM.map((m,i)=>`<button type="button" data-mm="${i}" aria-pressed="${M===m}">${m[0]}</button>`).join('')}</div>
+    <div class="myL" style="margin-top:12px">${hs.length?hs.map(x=>`<div><span>${esc(x.R.n)} <small>${x.y}</small></span><b>${M[2](x.h[M[1]])}</b></div>`).join(''):'<div><small>관심 선수 중 타자가 없어요</small></div>'}</div><p class="nt">${M[0]}: ${M[3]}.</p>`}},
+  clutch:{ey:'CLUTCH',t:'내 선수의 승부처',d:'관심 선수 시즌 WPA 순위',body(){const L=myRecs().map(x=>({x,w:x.isP?x.p.WPA:x.h.WPA})).filter(o=>o.w!=null).sort((a,b)=>b.w-a.w);
+    return L.length?`<div class="myL">${L.map(o=>`<div><span>${esc(o.x.R.n)} <small>${o.x.y} 시즌 WPA</small></span><b class="${o.w>0?'hot':''}">${mySg(o.w)}</b></div>`).join('')}</div><p class="nt">WPA는 타석(투수는 상대 타석)마다 팀 승리 확률을 움직인 만큼을 더한 값이에요. 장면별 승부처는 준비 중이에요.</p>`:'<div class="myEmpty">관심 선수를 추가하면 시즌 WPA 순으로 보여 드려요.</div>'}},
+  sched:{ey:'THIS WEEK',t:'내 구단 이번 주 일정',d:'2027 일정 발표 후 채워짐',body(){const t=myTeam();return`<div class="myEmpty"><b>개막 전</b><br>2027 정규시즌 일정이 발표되면 ${t?esc(TF(t,myY()))+'의 ':''}이번 주 경기가 여기에 나와요.</div>`}}
+};
+const MYDEF={feat:'team',order:['players','news','metric','clutch','sched']};
+function myLay(){let f=store.get('myFeat',MYDEF.feat),o=store.get('myOrder',MYDEF.order);if(f&&!MYW[f])f='';o=o.filter((x,i)=>MYW[x]&&x!==f&&o.indexOf(x)===i);return{f,o,off:Object.keys(MYW).filter(x=>x!==f&&!o.includes(x))}}
+const mySave=(f,o)=>{store.set('myFeat',f);store.set('myOrder',o)};
+function myTeamBox(){const t=myTeam(),Y=myY(),box=$('myTeamS');if(!box||!D)return;
+  box.innerHTML=t?`<small>내 구단</small><div class="row"><i style="background:${TC(t)}"></i><b>${esc(TN(t)||D.teams[t].n)}</b><button type="button" data-pickteam>바꾸기</button></div>`:`<small>내 구단</small><button type="button" class="go" data-pickteam>응원 구단 고르기</button>`}
 function myV(){
-  const Y=myY(),team=store.get('myTeam',''),order=myOrd(),hid=store.get('myHidden',[]),dark=store.get('myTheme','dark')==='dark';
-  const vis=order.filter(x=>!hid.includes(x)),codes=D.st[Y].map(r=>r[1]),recs=favs.map(myRec).filter(x=>x.h||x.p);
-  const body={
-    team(){if(!team||!codes.includes(team))return'<div class="myEmpty">위에서 응원 구단을 고르면 순위와 최근 흐름이 여기에 나와요.</div>';
-      const r=D.st[Y].find(x=>x[1]===team),post=D.post[Y],fin=!!(post&&post.champ);
-      return`<p class="myTeamN"><i style="background:${TC(team)}"></i><a href="#team-${team}" style="color:inherit;text-decoration:none">${esc(TF(team,Y))}</a></p><div class="myK">
-      <div><small>오늘 경기</small><b style="font-size:17px">개막 전</b></div>
-      <div><small>${Y} ${fin?'최종 ':''}순위</small><b>${r[0]}위</b></div>
-      <div><small>최근 10경기</small><b style="font-size:17px">${esc(r[8])}</b></div>
-      <div><small>승률 · ${r[3]}승 ${r[4]}패${r[5]?' '+r[5]+'무':''}</small><b>${f3(r[6])}</b></div></div>
-      <p class="nt">${fin?`${Y} 시즌 최종 기록이에요. `:''}시즌 막판 연속 기록 ${esc(r[9])}${post&&post.champ===team?' · 한국시리즈 우승':''}</p>`},
-    players(){if(!recs.length)return'<div class="myEmpty">위 검색창에서 선수를 추가하거나, 기록표·선수 페이지에서 ★를 누르면 여기에 모여요.</div>';
-      return`<div class="myP">${recs.map(({R,y,h,p,isP})=>{const r=isP?p:h;
-        const c=isP?[['ERA',f2(p.ERA)],['WPA',mySg(p.WPA)],['WAR',fW(p.WAR)]]:[['OPS',f3(h.OPS)],['WPA',mySg(h.WPA)],['WAR',fW(h.WAR)]];
-        return`<div class="pc"><div class="top"><button type="button" class="pn" data-p="${esc(R.k)}">${esc(R.n)}</button><span>${esc(TNy(r.t,y))} · ${isP?'투수':esc(h.POS||'타자')} · ${y}</span></div><div class="st3">${c.map(([l,v])=>`<div><small class="${l==='WPA'?'w':''}">${l}</small><b>${v}</b></div>`).join('')}</div></div>`}).join('')}</div>`},
-    news(){return newsBody(team&&codes.includes(team)?team:'')},
-    metric(){const mi=store.get('myMetric',3),M=MYM[mi]||MYM[3],hs=recs.filter(x=>x.h&&!x.isP);
-      return`<div class="myM">${MYM.map((m,i)=>`<button type="button" data-mm="${i}" aria-pressed="${M===m}">${m[0]}</button>`).join('')}</div>
-      <div class="myL" style="margin-top:12px">${hs.length?hs.map(x=>`<div><span>${esc(x.R.n)} <small>${x.y}</small></span><b>${M[2](x.h[M[1]])}</b></div>`).join(''):'<div><small>관심 선수 중 타자가 없어요</small></div>'}</div><p class="nt">${M[0]}: ${M[3]}.</p>`},
-    clutch(){const L=recs.map(x=>({x,w:x.isP?x.p.WPA:x.h.WPA})).filter(o=>o.w!=null).sort((a,b)=>b.w-a.w);
-      return L.length?`<div class="myL">${L.map(o=>`<div><span>${esc(o.x.R.n)} <small>${o.x.y} 시즌 WPA</small></span><b class="${o.w>0?'hot':''}">${mySg(o.w)}</b></div>`).join('')}</div><p class="nt">WPA는 타석(투수는 상대 타석)마다 팀 승리 확률을 움직인 만큼을 더한 값이에요. 장면별 승부처는 준비 중이에요.</p>`:'<div class="myEmpty">관심 선수를 추가하면 시즌 WPA 순으로 보여 드려요.</div>'},
-    sched(){return`<div class="myEmpty"><b>개막 전</b><br>2027 정규시즌 일정이 발표되면 ${team&&codes.includes(team)?esc(TF(team,Y))+'의 ':''}이번 주 경기가 여기에 나와요.</div>`}
-  };
-  $('my').innerHTML=`<div class="myHero"><div style="flex:1 1 420px;min-width:0"><p class="ey">나만의 KBO 데이터 분석</p><h2>오늘, <em>내 팀</em>과 <em>내 선수</em>부터.</h2><p class="d">고른 구단과 선수의 기록과 승부처를 한 화면에서 확인하세요. 보고 싶은 카드만 골라 내 순서로 배치할 수 있어요.</p></div>
-  <div class="pk"><small>응원 구단</small><div class="myChips">${codes.map(c=>`<button type="button" data-mt="${c}" aria-pressed="${c===team}"><i style="background:${TC(c)}"></i>${esc(TNy(c,Y))}</button>`).join('')}</div>
-  <div class="myAdd"><input id="myQ" type="search" placeholder="관심 선수 추가: 이름 검색" aria-label="관심 선수 추가" autocomplete="off"><div class="sugg" id="mySugg"></div></div></div></div>
-  <div class="myTools"><button type="button" id="myTh" aria-pressed="${dark}">${dark?'다크 모드 켜짐':'다크 모드 꺼짐'}</button><button type="button" id="myEd" aria-pressed="${myEd}">${myEd?'편집 완료':'배치 편집'}</button></div>
-  ${myEd?`<div class="myEdit"><b>배치 편집 중</b><span>↑ ↓로 순서를 바꾸고, 숨김으로 치워 두세요.</span><span style="flex:1"></span>${hid.filter(x=>MYW[x]).map(x=>`<button type="button" data-rs="${x}">+ ${MYW[x][1]}</button>`).join('')}<button type="button" id="myRst" style="border-color:var(--mute);color:var(--mute)">기본 배치로</button></div>`:''}
-  <div class="myG${myEd?' ed':''}">${vis.map(id=>`<section class="myW s${MYW[id][2]}"><div class="wh"><div><p class="ey">${MYW[id][0]}</p><h3>${MYW[id][1]}</h3></div>${myEd?`<div class="ctl"><button type="button" data-mv="${id}|-1" aria-label="${MYW[id][1]} 위로">↑</button><button type="button" data-mv="${id}|1" aria-label="${MYW[id][1]} 아래로">↓</button><button type="button" class="hd" data-hd="${id}">숨김</button></div>`:''}</div>${body[id]()}</section>`).join('')}</div>
-  <p class="myFoot">리그 전체 순위와 시즌 결산은 <a href="#league">전체 대시보드</a>에서 볼 수 있어요.<br>CLUTCHBOX · 비공식 팬 분석 도구로, KBO 및 각 구단과 무관합니다. © 2026 CLUTCHBOX.</p>`;
-  const q=$('myQ'),box=$('mySugg');
+  const Y=myY(),team=myTeam(),dark=store.get('myTheme','dark')==='dark',{f,o,off}=myLay(),codes=D.st[Y].map(r=>r[1]);
+  const ctl=(id,big)=>myEd?`<div class="ctl">${big?`<button type="button" data-down="${id}">내리기</button>`:`<button type="button" data-mv="${id}|-1" aria-label="${MYW[id].t} 위로">↑</button><button type="button" data-mv="${id}|1" aria-label="${MYW[id].t} 아래로">↓</button><button type="button" data-feat="${id}">크게</button>`}<button type="button" class="hd" data-hd="${id}">숨김</button></div>`:'';
+  const pick=(!team||myPick)?`<div class="myHero myPickH"><div style="flex:1 1 360px;min-width:0"><p class="ey">나만의 KBO 데이터 분석</p><h2>먼저 <em>응원 구단</em>을 골라 주세요.</h2><p class="d">한 번만 고르면 돼요. 나중에 왼쪽 메뉴(휴대폰은 더보기)에서 바꿀 수 있어요.</p></div>
+    <div class="pk"><div class="myChips">${codes.map(c=>`<button type="button" data-mt="${c}" aria-pressed="${c===team}"><i style="background:${TC(c)}"></i>${esc(TNy(c,Y))}</button>`).join('')}</div>${team?'<button type="button" class="skip" data-mt="">그대로 두기</button>':''}</div></div>`:'';
+  const feat=f?`<section class="myHero myFeat"><div class="wh"><div><p class="ey">${MYW[f].ey}</p><h2>${MYW[f].t}</h2></div>${ctl(f,1)}</div><div class="fb">${MYW[f].body({big:1})}</div></section>`:(myEd?'<div class="myEmpty" style="margin-bottom:16px">타이틀 위젯이 비어 있어요. 아래 위젯의 "크게"를 누르면 여기로 올라와요.</div>':'');
+  $('my').innerHTML=pick+`<div class="myTools"><button type="button" id="myTh" aria-pressed="${dark}">${dark?'다크 모드 켜짐':'다크 모드 꺼짐'}</button><button type="button" id="myEd" aria-pressed="${myEd}">${myEd?'편집 완료':'위젯 편집'}</button></div>`
+  +(myEd?`<div class="myEdit"><div><b>위젯 편집 중</b> · ↑ ↓로 순서, "크게"로 맨 위 타이틀 위젯, 숨김으로 치워 두기</div>${off.length?`<div class="addL"><small>위젯 추가</small>${off.map(x=>`<button type="button" data-add-w="${x}"><b>+ ${MYW[x].t}</b><span>${MYW[x].d}</span></button>`).join('')}</div>`:''}<button type="button" id="myRst" class="rst">기본 배치로</button></div>`:'')
+  +feat+`<div class="myG${myEd?' ed':''}">${o.map(id=>`<section class="myW"><div class="wh"><div><p class="ey">${MYW[id].ey}</p><h3>${MYW[id].t}</h3></div>${ctl(id)}</div>${MYW[id].body({})}</section>`).join('')}</div>`
+  +(!myEd&&off.length?`<button type="button" class="myMore" id="myEdGo">+ 위젯 추가 (${off.length}개 숨김)</button>`:'')
+  +`<p class="myFoot">리그 전체 순위와 시즌 결산은 <a href="#league">전체 대시보드</a>에서 볼 수 있어요.<br>CLUTCHBOX · 비공식 팬 분석 도구로, KBO 및 각 구단과 무관합니다. © 2026 CLUTCHBOX.</p>`;
+  const q=$('myQ'),box=$('mySugg');if(q){
   q.oninput=()=>{const t=q.value.trim();if(!t){box.style.display='none';return}const seen=new Map();[...D.H,...D.P].forEach(r=>{if(r.n.includes(t)){const o=seen.get(r.id);if(!o||o.y<r.y)seen.set(r.id,r)}});
     const L=[...seen.values()].sort((a,b)=>b.y-a.y).slice(0,8);box.innerHTML=L.length?L.map(r=>`<button type="button" data-add="${esc(r.id)}"><span>${favs.includes(r.id)?'★ ':''}${esc(r.n)}</span><span style="color:var(--mute);font-weight:400">${esc(TNy(r.t,r.y))} · ${r.y}</span></button>`).join(''):'<div class="empty" style="padding:12px">찾는 선수가 없어요</div>';box.style.display='block'};
-  q.onkeydown=e=>{if(e.key==='Enter'){const b=box.querySelector('button');b&&b.click()}if(e.key==='Escape')box.style.display='none'};
+  q.onkeydown=e=>{if(e.key==='Enter'){const b=box.querySelector('button');b&&b.click()}if(e.key==='Escape')box.style.display='none'}}
 }
-document.addEventListener('click',e=>{const t=e.target.closest('#my button');if(!t||t.classList.contains('pn'))return;const d=t.dataset;
-  if(d.mt)store.set('myTeam',store.get('myTeam','')===d.mt?'':d.mt);
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-pickteam]')){myPick=true;if(route()!=='home')location.hash='#home';else render();window.scrollTo({top:0});return}
+  const t=e.target.closest('#my button');if(!t||t.classList.contains('pn'))return;const d=t.dataset,{f,o}=myLay();
+  if(d.mt!=null){if(d.mt)store.set('myTeam',d.mt);myPick=false}
   else if(d.add){if(!favs.includes(d.add)){favs=[...favs,d.add];store.set('favs',favs)}}
   else if(d.mm)store.set('myMetric',+d.mm);
   else if(d.nt){store.set('myNewsTab',d.nt);store.set('myNewsTp',-1)}
   else if(d.ntp!=null)store.set('myNewsTp',store.get('myNewsTp',-1)===+d.ntp?-1:+d.ntp);
-  else if(d.hd)store.set('myHidden',[...store.get('myHidden',[]),d.hd]);
-  else if(d.rs)store.set('myHidden',store.get('myHidden',[]).filter(x=>x!==d.rs));
-  else if(d.mv){const[id,dir]=d.mv.split('|'),hid=store.get('myHidden',[]),o=myOrd(),vis=o.filter(x=>!hid.includes(x)),j=vis.indexOf(id)+(+dir);if(j<0||j>=vis.length)return;const a=o.indexOf(id),b=o.indexOf(vis[j]);[o[a],o[b]]=[o[b],o[a]];store.set('myOrder',o)}
-  else if(t.id==='myRst'){store.set('myOrder',MYDEF);store.set('myHidden',[])}
-  else if(t.id==='myEd')myEd=!myEd;
+  else if(d.hd)mySave(f===d.hd?'':f,o.filter(x=>x!==d.hd));
+  else if(d.addW)mySave(f,[...o,d.addW]);
+  else if(d.feat)mySave(d.feat,[...(f?[f]:[]),...o.filter(x=>x!==d.feat)]);
+  else if(d.down)mySave('',[d.down,...o]);
+  else if(d.mv){const[id,dir]=d.mv.split('|'),i=o.indexOf(id),j=i+(+dir);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];mySave(f,o)}
+  else if(t.id==='myRst')mySave(MYDEF.feat,MYDEF.order);
+  else if(t.id==='myEd'||t.id==='myEdGo')myEd=!myEd;
   else if(t.id==='myTh')store.set('myTheme',store.get('myTheme','dark')==='dark'?'light':'dark');
   else return;
   render()});
@@ -965,7 +994,7 @@ function render(){setTimeout(fitTL,0);
   $('title').textContent=v==='team'?D.teams[S.tc].full:VIEWS[v][0];
   $('sub').textContent=v==='stove'?`${((LU&&LU.asof)||'').replace(/-/g,'.')} 기준 · 구단 발표와 보도`:/27$/.test(v)?'개막 전 · 일정과 기록은 아직 없어요':`${S.y} 신한 SOL KBO 리그 · KBO 기록실 (${D.updated} 수집)`;
   $('seasons').style.display=v==='stove'||v==='home'||/27$/.test(v)?'none':'';if(v==='home')$('sub').textContent='나만의 KBO 데이터 분석';document.body.classList.toggle('dk',v==='home'&&store.get('myTheme','dark')==='dark');
-  seasonsBar();VIEWS[v][1]();
+  seasonsBar();myTeamBox();VIEWS[v][1]();
 }
 document.addEventListener('click',e=>{
   const s=e.target.closest('.star');if(s){const k=s.dataset.f;favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];store.set('favs',favs);render();return}
@@ -1018,7 +1047,7 @@ document.addEventListener('keydown',e=>{const th=e.target.closest&&e.target.clos
 new MutationObserver(()=>document.querySelectorAll('table.st thead th:not([tabindex])').forEach(th=>{th.tabIndex=0;th.setAttribute('aria-label',th.textContent+' 기준 정렬')})).observe(document.body,{childList:true,subtree:true});
 (()=>{const sh=$('more'),btn=$('moreB'),close=()=>{sh.hidden=true;btn.setAttribute('aria-expanded','false')};
   btn.onclick=()=>{const cur=(location.hash||'#home').split('/')[0],pick=h=>{const a=document.querySelector(`#nav a[href="${h}"]`);if(!a)return'';const c=a.cloneNode(true);c.classList.toggle('on',h===cur);return c.outerHTML};
-    $('moreL').innerHTML=pick('#league')+pick('#review')+pick('#player')+'<small>2027 시즌</small>'+pick('#pre27')+pick('#reg27');sh.hidden=false;btn.setAttribute('aria-expanded','true')};
+    $('moreL').innerHTML=`<a href="#home" data-pickteam><svg class="i"><use href="#i-home"/></svg>내 구단 ${myTeam()?'바꾸기 · '+esc(TN(myTeam())):'고르기'}</a>`+pick('#league')+pick('#review')+pick('#player')+'<small>2027 시즌</small>'+pick('#pre27')+pick('#reg27');sh.hidden=false;btn.setAttribute('aria-expanded','true')};
   $('moreBg').onclick=close;$('moreL').addEventListener('click',e=>{if(e.target.closest('a'))close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
 // 앱 안 뒤로가기: 화면을 옮길 때마다 몇 단계 들어왔는지 기록해, 처음 연 화면이 아니면 제목 왼쪽에 ← 버튼
 (()=>{const b=$('backB');let d=0;try{if(!history.state||history.state.d==null)history.replaceState({d:0},'');d=history.state.d}catch(e){}
