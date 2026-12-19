@@ -349,6 +349,14 @@ body.dk .stK b.up,.myFeat .stK b.up{color:#6CC4A1}
 .myFeat .tdC b{font-size:clamp(26px,3.4vw,40px)}
 .tdN{margin-top:10px;font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 @media(max-width:760px){.rdG{grid-template-columns:1fr}.luG{grid-template-columns:1fr}.luG.h{grid-template-columns:1fr}.stK b{font-size:19px}.tdC b{font-size:17px}.myW.half .stK{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 고지·방침·약관 */
+.lgF{margin:40px 0 24px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--mute)}.lgF p{margin:0 0 6px}.lgF b{color:var(--ink)}.lgF a{color:var(--ink)}
+mark.ph{background:rgb(233 185 73/.25);color:inherit;padding:0 3px;border-radius:3px}
+.legal{max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px);line-height:1.75;font-size:15px}
+.legal h2{margin:0 0 14px;font-size:24px}.legal h3{margin:22px 0 6px;font-size:16px}.legal ul,.legal ol{margin:0;padding-left:20px}.legal li{margin:4px 0}.legal code{font-size:13px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.lgW{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:13px;color:var(--mute)}
+@media(max-width:760px){.lgF{margin-bottom:90px}}
 </style>
 </head>
 <body>
@@ -471,6 +479,10 @@ body.dk .stK b.up,.myFeat .stK b.up{color:#6CC4A1}
   <section class="view" id="v-team"></section>
   <section class="view" id="v-pre27"></section>
   <section class="view" id="v-reg27"></section>
+  <section class="view" id="v-privacy"></section>
+  <section class="view" id="v-terms"></section>
+  <section class="view" id="v-about"></section>
+  <footer class="lgF" id="lgF"></footer>
 
   <section class="view" id="v-stove">
     <div class="kpis" id="svK"></div>
@@ -1134,6 +1146,40 @@ Object.assign(MYW,{
     const day=Math.floor(Date.now()/864e5),f=F[((day+myTodayOff)%F.length+F.length)%F.length];
     return`<div class="tdC"><small>${esc(f[0])}</small><b>${esc(f[1])}</b>${f[2]?`<span>${esc(f[2])}</span>`:''}</div><button type="button" class="tdN" data-tdn>다른 기록 보기</button>`}}
 });
+// ── 고지·방침·약관·지표 안내 (초안: [대괄호]는 운영자가 채울 값) ──
+const PH=t=>`<mark class="ph">[${t}]</mark>`;
+const LEGAL_FOOT=()=>`<p><b>CLUTCHBOX</b>는 KBO 리그 기록을 보기 쉽게 정리한 <b>비공식 팬 서비스</b>예요. KBO, 각 구단, 대회 후원사와 제휴·후원 관계가 없고, 모든 명칭과 상표는 각 권리자에게 있어요.</p>
+<p>기록 출처: KBO 기록실(${esc(D&&D.updated||'')} 수집), 다음 스포츠 문자중계(타석별 승리 확률), MLB Stats API(일부 선수의 해외 기록), 언론사 스포츠 RSS(뉴스 제목·링크). wRC+, FIP, WAR, WPA, DRS 추정, 예상 라인업은 자체 계산·추정치이며 공식 기록이 아니에요.</p>
+<p>문의·정정 요청: ${PH('이메일')} · <a href="#about">지표 안내</a> · <a href="#privacy">개인정보처리방침</a> · <a href="#terms">이용약관</a></p>`;
+const legalPage=(title,body)=>`<article class="legal"><p class="lgW">초안이에요. ${PH('대괄호')} 항목은 운영자가 채워야 하고, 게시 전 변호사 검토가 필요해요.</p><h2>${title}</h2>${body}</article>`;
+function privacyV(){$('v-privacy').innerHTML=legalPage('개인정보처리방침',`
+<p><b>CLUTCHBOX</b>(이하 "서비스")는 이용자의 개인정보를 소중히 여기며 「개인정보 보호법」 등 관련 법령을 지켜요.</p>
+<h3>제1조 (수집하는 개인정보)</h3><p>서비스는 회원가입이 없고, 이름·연락처 등 이용자를 알아볼 수 있는 정보를 서버에 모으지 않아요.</p>
+<h3>제2조 (기기에 저장되는 정보)</h3><ul><li>서비스는 화면 설정을 기억하려고 이용자 브라우저의 localStorage(키 접두어 <code>kbo-dash:</code>)에 다음을 저장해요: 관심 선수, 응원 구단, 위젯 배치·크기, 고른 지표, 다크 모드, 뉴스 탭 선택.</li><li>이 정보는 이용자 기기에만 있고 운영자에게 보내지지 않아요. 브라우저의 사이트 데이터를 지우면 언제든 사라져요.</li></ul>
+<h3>제3조 (외부 서비스 이용에 따른 정보 전송)</h3><ul><li>서비스는 화면 표시를 위해 Google Fonts(Google LLC)에서 글꼴을 불러와요. 이 과정에서 이용자의 IP 주소와 브라우저 정보가 해당 사업자에게 전송될 수 있어요.</li><li>선수 페이지의 MLB 링크(mlb.com)와 뉴스 위젯의 기사 링크(언론사 사이트)를 누르면 해당 사이트의 방침이 적용돼요.</li><li>서비스를 호스팅하는 GitHub Pages(GitHub, Inc.)는 접속 기록을 자체 방침에 따라 처리할 수 있어요.</li></ul>
+<h3>제4조 (쿠키·분석 도구)</h3><p>서비스는 쿠키, 광고 식별자, 방문 분석 도구를 쓰지 않아요. 도입하게 되면 이 방침을 먼저 고치고 알려 드려요.</p>
+<h3>제5조 (서비스에 표시되는 선수 정보)</h3><p>서비스는 KBO 기록실 등에 공개된 선수의 이름, 소속, 경기 기록, 생년월일을 통계 제공 목적으로만 표시해요. 생년월일은 선수 페이지에 표시되고, 해외 기록(MLB Stats API)을 같은 선수와 연결하는 데도 쓰여요. 선수 본인이나 대리인이 수정·삭제를 요청하면 ${PH('이메일')}로 받아 확인 후 지체 없이 조치해요.</p>
+<h3>제6조 (이용자의 권리)</h3><p>서버에 저장되는 개인정보가 없어서 열람·정정·삭제할 정보가 없어요. 궁금한 점은 아래로 문의해 주세요.</p>
+<h3>제7조 (개인정보 보호책임자·문의)</h3><ul><li>운영자: ${PH('이름 또는 상호')}</li><li>문의: ${PH('이메일')}</li></ul>
+<h3>제8조 (개정)</h3><p>이 방침이 바뀌면 시행 7일 전(이용자에게 불리한 변경은 30일 전)부터 서비스에 알려 드려요.</p><p>시행일: ${PH('YYYY-MM-DD')}</p>`)}
+function termsV(){$('v-terms').innerHTML=legalPage('이용약관',`
+<h3>제1조 (목적)</h3><p>이 약관은 CLUTCHBOX(이하 "서비스")의 이용 조건과 운영자·이용자의 권리와 의무를 정해요.</p>
+<h3>제2조 (서비스의 성격)</h3><ol><li>서비스는 KBO 리그의 공개 기록을 정리해 보여 주는 <b>비공식 팬 서비스</b>이며, KBO·구단·후원사와 제휴 관계가 없어요.</li><li>서비스는 개인이 운영하며 현재 ${PH('무료 / 비영리')}로 제공해요.</li></ol>
+<h3>제3조 (정보의 정확성)</h3><ol><li>기록·순위·계약 정보는 수집 시점의 것이라 오류나 지연이 있을 수 있어요. 공식 정보는 KBO와 각 구단 발표를 확인해 주세요.</li><li>wRC+, FIP, WAR, WPA, DRS 추정, 예상 라인업 등은 자체 계산·추정 결과이며 공식 기록이 아니에요.</li><li>서비스의 정보는 투자·베팅·도박 판단의 근거가 될 수 없고, 운영자는 이를 권하지 않아요.</li></ol>
+<h3>제4조 (지식재산권)</h3><ol><li>원 기록과 명칭, 상표, 로고 등은 KBO, 각 구단, MLB, 각 언론사 등 해당 권리자에게 있어요.</li><li>서비스의 화면 구성, 자체 계산 지표와 설명 문구의 권리는 운영자에게 있어요. 이용 범위: ${PH('라이선스 또는 "개인적·비영리 목적 이용에 한함"')}.</li><li>이용자는 서비스의 데이터를 자동화 도구로 대량 수집하거나 상업적으로 재배포하면 안 돼요.</li></ol>
+<h3>제5조 (이용자의 의무)</h3><p>이용자는 서비스의 정상 운영을 방해하거나 과도한 요청을 보내면 안 돼요.</p>
+<h3>제6조 (책임의 제한)</h3><p>운영자는 무료로 제공되는 서비스의 중단·오류·정보 불일치로 생긴 손해에 대해 고의 또는 중대한 과실이 없으면 책임지지 않아요. 관련 법령상 배제할 수 없는 책임에는 적용되지 않아요.</p>
+<h3>제7조 (정정·삭제 요청)</h3><p>권리자나 정보 당사자는 ${PH('이메일')}로 정정이나 삭제를 요청할 수 있고, 운영자는 확인 후 지체 없이 조치해요.</p>
+<h3>제8조 (약관의 변경)</h3><p>약관이 바뀌면 시행 7일 전부터 서비스에 알려 드려요.</p>
+<h3>제9조 (준거법·관할)</h3><p>이 약관은 대한민국 법률을 따르며, 분쟁은 민사소송법상 관할 법원에서 해결해요.</p><p>시행일: ${PH('YYYY-MM-DD')}</p>`)}
+function aboutV(){$('v-about').innerHTML=`<article class="legal"><h2>지표 안내</h2>
+<p>이 서비스의 고급 지표는 KBO 기록실의 공개 기록과 문자중계로 직접 계산한 <b>자체 추정치</b>예요. 공식 기록이 아니고, 다른 사이트의 같은 이름 지표와 값이 다를 수 있어요.</p>
+<h3>타격</h3><ul><li><b>wOBA</b>: 볼넷·사구·단타·2루타·3루타·홈런에 서로 다른 득점 가치(0.69~2.10)를 매겨 더한 뒤, 리그 평균이 출루율과 같아지도록 맞춘 값.</li><li><b>wRC+</b>: wOBA로 만든 타석당 득점 생산을 리그 평균 100으로 맞춘 값. 홈 구장 득점 환경(구장 보정)을 절반만 반영해요.</li><li><b>ISO</b>: 장타율 − 타율. <b>BABIP</b>: 홈런을 뺀 인플레이 타구의 안타 비율.</li></ul>
+<h3>투수</h3><ul><li><b>FIP</b>: (13×피홈런 + 3×(볼넷+사구) − 2×탈삼진) ÷ 이닝 + 상수. 상수는 그해 리그 평균자책점에 맞춰요.</li><li><b>K-BB%</b>: 상대 타석 대비 탈삼진 비율 − 볼넷 비율.</li></ul>
+<h3>수비·주루</h3><ul><li><b>수비 득점(FLD)</b>: 포지션별로 처리한 타구(내야 어시스트, 외야 풋아웃), 실책, 병살, 외야 보살, 포수 도루 저지·포일을 리그 평균과 비교해요. 출전 이닝이 적으면 평균 쪽으로 당겨요.</li><li><b>DRS 추정</b>: 문자중계 타구 문구로 포지션별 아웃 처리 비율을 리그 평균과 비교한 값이에요. 실제 DRS(타구 위치·속도 추적 데이터)와는 다른 근사치예요.</li><li><b>주루 득점(BsR)</b>: 도루 +0.2, 도루 실패 −0.42, 주루사·견제사 −0.45를 출루 기회당 리그 평균과 비교해요.</li></ul>
+<h3>종합</h3><ul><li><b>WAR</b>: 타격·주루·수비(투수는 실점 억제)로 만든 득점 가치를 그해 리그의 1승당 득점으로 나눠 승리 수로 바꾼 값이에요.</li><li><b>WPA</b>: 다음 스포츠 문자중계에 나오는 타석 전후 승리 확률의 변화를 선수별로 더한 값이에요(2024년 이후). 승리 확률 자체는 다음 스포츠의 값이에요.</li></ul>
+<h3>예상·추정 정보</h3><ul><li><b>2027 예상 라인업·로테이션·마무리</b>: 2026 기록, 실제 출전 포지션·타순, 이동 현황을 바탕으로 한 예상이에요. 구단의 공식 발표가 아니고, *가 붙은 자리는 바뀔 가능성이 커요.</li><li><b>스토브리그 계약·이적</b>: 구단 발표와 언론 보도를 바탕으로 해요. 확정되지 않은 내용은 미계약·미정으로 표시해요. 오류는 ${PH('이메일')}로 알려 주시면 확인 후 고칠게요.</li><li><b>뉴스 키워드 지도</b>: 언론사 RSS의 기사 제목과 요약만으로 키워드를 뽑아 묶은 결과예요. 기사 본문은 저장하지 않아요.</li></ul>
+<p class="lgW" style="margin-top:20px">${PH('산식 세부 공개 범위')}: 위 설명은 요약이에요. 계수와 보정 방법을 더 자세히 공개할지는 운영자가 정해 주세요.</p></article>`}
 const MYDEF={feat:'team',order:['yday','players','stove','news','metric','best','today','clutch','sched']};
 const MYHALF={team:1,clutch:1,sched:1,best:1,today:1,rank:1,rival:1,similar:1,career:1,radar:1};
 const myHalf=id=>{const m=store.get('mySize',{});return id in m?m[id]==='half':!!MYHALF[id]};
@@ -1180,7 +1226,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='myTh')store.set('myTheme',store.get('myTheme','dark')==='dark'?'light':'dark');
   else return;
   render()});
-const VIEWS={home:['홈',myV],league:['리그 한눈에',home],standings:['팀 순위',standings],hitters:['타자 기록',hittersV],pitchers:['투수 기록',pitchersV],player:['선수 · 관심 선수',playerV],stove:['2027 스토브리그',stove],review:['시즌 결산',review],team:['팀',teamV],pre27:['2027 시범경기',()=>soonV('pre')],reg27:['2027 정규시즌',()=>{if(D.seasons.includes(2027)){S.y=2027;location.replace('#league');return}soonV('reg')}]};
+const VIEWS={home:['홈',myV],league:['리그 한눈에',home],standings:['팀 순위',standings],hitters:['타자 기록',hittersV],pitchers:['투수 기록',pitchersV],player:['선수 · 관심 선수',playerV],stove:['2027 스토브리그',stove],review:['시즌 결산',review],team:['팀',teamV],pre27:['2027 시범경기',()=>soonV('pre')],privacy:['개인정보처리방침',privacyV],terms:['이용약관',termsV],about:['지표 안내',aboutV],reg27:['2027 정규시즌',()=>{if(D.seasons.includes(2027)){S.y=2027;location.replace('#league');return}soonV('reg')}]};
 function route(){const v=(location.hash||'#home').slice(1);if(v.startsWith('player/')){try{S.pid=decodeURIComponent(v.slice(7))}catch(e){}return'player'}const m=v.match(/^team-(\w+)$/);if(m&&D.teams[m[1]]){S.tc=m[1];return'team'}return VIEWS[v]?v:'home'}
 function render(){setTimeout(fitTL,0);
   const v=route();
@@ -1190,8 +1236,8 @@ function render(){setTimeout(fitTL,0);
   $('recSw').hidden=!(v==='hitters'||v==='pitchers');
   $('title').textContent=v==='team'?D.teams[S.tc].full:VIEWS[v][0];
   $('sub').textContent=v==='stove'?`${((LU&&LU.asof)||'').replace(/-/g,'.')} 기준 · 구단 발표와 보도`:/27$/.test(v)?'개막 전 · 일정과 기록은 아직 없어요':`${S.y} 신한 SOL KBO 리그 · KBO 기록실 (${D.updated} 수집)`;
-  $('seasons').style.display=v==='stove'||v==='home'||/27$/.test(v)?'none':'';if(v==='home')$('sub').textContent='나만의 KBO 데이터 분석';document.body.classList.toggle('dk',v==='home'&&store.get('myTheme','dark')==='dark');
-  seasonsBar();myTeamBox();VIEWS[v][1]();
+  const lgV=['privacy','terms','about'].includes(v);$('seasons').style.display=v==='stove'||v==='home'||lgV||/27$/.test(v)?'none':'';if(v==='home')$('sub').textContent='나만의 KBO 데이터 분석';if(lgV)$('sub').textContent='CLUTCHBOX · 비공식 팬 서비스';document.body.classList.toggle('dk',v==='home'&&store.get('myTheme','dark')==='dark');
+  seasonsBar();myTeamBox();VIEWS[v][1]();$('lgF').innerHTML=LEGAL_FOOT();
 }
 document.addEventListener('click',e=>{
   const s=e.target.closest('.star');if(s){const k=s.dataset.f;favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];store.set('favs',favs);render();return}
