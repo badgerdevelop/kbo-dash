@@ -1084,13 +1084,13 @@ function todayFacts(t){const F=[],S=D.seasons.filter(y=>D.st[y]);
   return F}
 let myTodayOff=0;
 Object.assign(MYW,{
-  yday:{ey:'CLUTCH MOMENTS',t:'어제의 승부처',d:'최근 경기에서 승리 확률을 가장 크게 바꾼 장면',body(o){
+  yday:{ey:'CLUTCH MOMENTS',t:'어제의 승부처',d:'가장 최근 경기에서 승리 확률을 가장 크게 바꾼 장면',body(o){
     if(CLUTCH===null){clutchLoad();return'<div class="myEmpty sm">불러오는 중…</div>'}
     if(!CLUTCH)return'<div class="myEmpty sm">장면 데이터가 아직 없어요.</div>';
     const t=myTeam(),tm=t&&CLUTCH.team[t],n=o.half?3:5;
-    const L=tm?tm.top:CLUTCH.day,head=tm?`${myMD(tm.d)} ${tm.home?'홈':'원정'} vs ${esc(TN(tm.opp))} · <b class="${tm.win?'hot':''}">${tm.win?'승':'패'}</b>`:`${myMD(CLUTCH.last)} 리그 전체`;
+    const G=CLUTCH.game,L=tm?tm.top:G.top,head=tm?`${myMD(tm.d)} ${tm.home?'홈':'원정'} vs ${esc(TN(tm.opp))} · <b class="${tm.win===t?'hot':''}">${tm.win===t?'승':'패'}</b>`:`${myMD(G.d)} ${esc(TN(G.a))} vs ${esc(TN(G.h))} · ${esc(TN(G.win))} 승`;
     const row=x=>{const good=t?(x.bt===t)===(x.w>0):x.w>0;return`<div class="ydR"><span class="ydW ${good?'up':'dn'}">${x.w>0?'+':''}${(x.w*100).toFixed(0)}%</span><div><b>${esc(x.b)}</b> <small>${esc(TN(x.bt))} · ${esc(x.inn)}</small>${o.half?'':`<p>${esc(x.txt)} <small>(투수 ${esc(x.p)})</small></p>`}</div></div>`};
-    return`<p class="mnS">${head}</p><div class="ydL">${L.slice(0,n).map(row).join('')}</div><p class="nt">${t?'내 구단의 가장 최근 경기':'가장 최근 경기일'}${CLUTCH.last<'20270301'?' · 비시즌이라 2026 시즌 마지막 경기예요':''}. 숫자는 그 타석이 공격 팀의 승리 확률을 바꾼 크기${t?' (초록은 내 구단에 유리)':''}.</p>`}},
+    return`<p class="mnS">${head}</p><div class="ydL">${L.slice(0,n).map(row).join('')}</div><p class="nt">${t?'내 구단의 가장 최근 경기':'가장 최근 경기'} 하나만 보여요${(tm?tm.d:G.d)<'20270301'?' · 비시즌이라 2026 정규시즌 마지막 경기예요':''}. 숫자는 그 타석이 공격 팀의 승리 확률을 바꾼 크기${t?' (초록은 내 구단에 유리)':''}.</p>`}},
   stove:{ey:'STOVE LEAGUE',t:'스토브리그 현황',d:'내 구단 FA·외국인·이적 한눈에',body(o){const t=myTeam();if(!t)return myNoT;
     const fa=(D.stove&&D.stove.fa)||[],mine=fa.filter(r=>r[1]===t||r[5]===t);
     const stay=mine.filter(r=>r[1]===t&&r[5]===t),gone=mine.filter(r=>r[1]===t&&r[5]&&r[5]!==t),came=mine.filter(r=>r[1]!==t&&r[5]===t),wait=mine.filter(r=>r[1]===t&&r[4]==='미계약');
