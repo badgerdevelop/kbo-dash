@@ -22,13 +22,26 @@
  --navy:#0B1626;--sky:#4A6A94;--red:#C8102E;
  --bg:#F4F1EA;--panel:#ffffff;--ink:#0B1626;--mute:#5A6577;
  --line:#E4DED0;--soft:#EFEADF;--side:#0B1626;--ghost:#D5CEBD;
- --skyInk:#34517A;--redInk:#B00D27;--sh:0 2px 14px rgb(11 22 38/.07)}
+ --skyInk:#34517A;--redInk:#B00D27;--sh:0 2px 14px rgb(11 22 38/.07);--up:#0A7D5C;--down:#A85F00}
 *{box-sizing:border-box;min-width:0}
 @font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-500.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-700.woff2) format("woff2")}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
 .num,h1,.logo b{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
-.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.app{display:block;min-height:100vh}
+header.top{position:sticky;top:0;z-index:8;background:#0B1626;color:#F4F1EA;border-bottom:1px solid #22344F}
+.topIn{max-width:1340px;margin:0 auto;display:flex;align-items:center;gap:12px 28px;padding:10px clamp(16px,3vw,36px);min-height:64px}
+header.top .logo{display:flex;align-items:center;gap:10px;padding:0;text-decoration:none;color:inherit;flex:none}
+header.top .nav{display:flex;align-items:center;gap:2px 22px;flex:1;flex-wrap:wrap}
+header.top .nav a,header.top .moreD{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 2px;border-radius:0;color:#A9B4C4;text-decoration:none;font:inherit;font-size:15px;font-weight:500;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;box-shadow:none}
+header.top .nav a:hover,header.top .moreD:hover{color:#fff;background:none}
+header.top .nav a.on,header.top .moreD.on{color:#fff;font-weight:700;border-bottom-color:#FF5A6B;background:none;box-shadow:none}
+header.top .nav .sec{display:none}header.top .moreD .i{width:16px;height:16px}
+.topR{display:flex;align-items:center;gap:8px;flex:none;position:relative}
+.topR .inst{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #2A3F5F;border-radius:999px;background:transparent;color:#F4F1EA;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}.topR .inst:hover{border-color:#F4F1EA}.topR .inst[hidden]{display:none}
+.topR .instHelp{position:absolute;right:0;top:calc(100% + 6px);width:260px;margin:0;padding:10px 12px;border-radius:10px;background:#101E32;border:1px solid #22344F;font-size:12px;line-height:1.5;color:#A9B4C4;z-index:9}
+.shFoot{margin:6px 10px 0;font-size:12px;color:var(--mute)}
+@media(min-width:761px){.sheet:not([hidden]){position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:66px}.sheet .shBg{background:transparent}.sheet .shIn{width:min(1340px,100%);padding:0 clamp(16px,3vw,36px);background:none}.sheet .shIn>*{margin-left:auto}.sheet #moreL,.sheet .shFoot{width:280px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 32px rgb(11 22 38/.18)}.sheet #moreL{border-radius:14px 14px 0 0;border-bottom:0;padding:8px}.sheet .shFoot{margin:0 0 0 auto;border-radius:0 0 14px 14px;border-top:0;padding:4px 18px 12px}.sheet .shGrip{display:none}.shIn a{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600}.shIn a:hover{background:var(--soft)}.shIn a.on{background:var(--soft)}.shIn small{display:block;font-size:12px;color:var(--mute);margin:8px 10px 2px;font-weight:600}.shIn .soon em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mute)}}
 aside{background:var(--side);color:#E9E5DC;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
 .logo{display:flex;align-items:center;gap:10px;padding:0 10px 18px}
 .logo b{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.01em}.logo small{display:block;font-size:11.5px;color:#8FA0B8;font-weight:500}
@@ -40,7 +53,7 @@ aside .inst{margin:auto 6px 10px;display:flex;align-items:center;justify-content
 aside .instHelp{margin:0 8px 10px;font-size:12px;line-height:1.5;color:#A9B4C4}
 aside .foot{font-size:12px;color:#8FA0B8;padding:0 10px;line-height:1.5}
 aside .tri{display:flex;gap:4px;margin:0 10px 10px}aside .tri i{height:4px;flex:1;border-radius:2px}
-main{padding:26px clamp(16px,3vw,36px) 48px;max-width:1340px;width:100%}
+main{padding:26px clamp(16px,3vw,36px) 48px;max-width:1340px;width:100%;margin:0 auto}
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
 h1{font-size:clamp(26px,3vw,32px);line-height:1.1;margin:0;font-weight:800}
 .bar p{margin:4px 0 0;color:var(--mute)}
@@ -108,7 +121,8 @@ svg text{font-size:11px;fill:var(--mute);font-family:"Space Grotesk","Noto Sans 
 .tag{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--skyInk);white-space:nowrap;font-weight:600}
 .tag.r{background:#fde7e8;color:var(--redInk)}.tag.n{background:#E3E6EE;color:#0B1626}
 .empty{font-size:14px;color:var(--mute);padding:18px 0}
-.tabbar,.recSw{display:none}
+.tabbar{display:none}
+.recSw:not([hidden]){display:inline-flex;gap:4px;padding:4px;margin:0 0 14px;background:var(--panel);border-radius:12px}.recSw a{flex:1;text-align:center;padding:9px 0;border-radius:9px;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none}.recSw a.on{background:var(--navy);color:#fff}
 .bar>div:first-child{position:relative}.back:not([hidden])~h1,.back:not([hidden])~p{padding-left:52px}.back{position:absolute;left:-2px;top:2px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:10px;background:var(--panel);color:var(--navy);cursor:pointer;box-shadow:0 1px 3px rgb(0 0 0/.08)}.back[hidden]{display:none}.back:hover{background:var(--soft)}.back .i{width:22px;height:22px;stroke-width:2.2}
 .tl,.fit5{position:relative;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 /* 선수 비교 */
@@ -206,11 +220,11 @@ table.drs td,table.drs th{text-align:center}table.drs td.l,table.drs th.l{text-a
 @container main (max-width:560px){.gt{padding:4px 6px 5px;max-width:34%}.gt .st{display:none}.gt .tm{font-size:10.5px}.gt .tm i{display:none}.gt .pn,.gt>b{font-size:13px}.gt small{font-size:10px}.gt .pz{font-size:10px}.gt .gs{display:none}.ggg{aspect-ratio:1000/1120}.ggg>svg{height:auto;top:auto;bottom:0}}
 details summary{cursor:pointer;font-weight:600}
 @container main (max-width:820px){.g,.g.half{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}aside{display:none}main{padding-bottom:96px}
+@media(max-width:760px){header.top .nav,.topR{display:none}.topIn{min-height:56px;padding:8px 16px}main{padding-bottom:96px}
  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);justify-content:space-around;padding:4px 6px max(4px,env(safe-area-inset-bottom));z-index:5}
  .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;font-size:11px;color:var(--mute);text-decoration:none;min-height:48px;justify-content:center;background:none;border:0;padding:0;cursor:pointer}
  .tabbar .i{width:19px;height:19px;padding:3px 14px;box-sizing:content-box;border-radius:99px}.tabbar .on{color:var(--navy);font-weight:700}.tabbar .on .i{background:var(--soft)}
- .recSw:not([hidden]){display:flex;gap:4px;padding:4px;margin:0 0 14px;background:var(--panel);border-radius:12px}.recSw a{flex:1;text-align:center;padding:9px 0;border-radius:9px;font-weight:700;font-size:14px;color:var(--mute);text-decoration:none}.recSw a.on{background:var(--navy);color:#fff}
+
  .sheet:not([hidden]){position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}.shBg{position:absolute;inset:0;background:rgb(11 22 38/.45)}
  .shIn{position:relative;background:var(--panel);border-radius:18px 18px 0 0;padding:8px 12px max(14px,env(safe-area-inset-bottom))}.shGrip{width:40px;height:4px;border-radius:9px;background:var(--ghost);margin:2px auto 8px}
  .shIn a{display:flex;align-items:center;gap:12px;padding:14px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}.shIn a.on{background:var(--soft);color:var(--navy)}.shIn a.soon{color:var(--mute)}.shIn a em{margin-left:auto;font-style:normal;font-size:11px;border:1px solid currentColor;border-radius:99px;padding:0 8px;line-height:20px;font-weight:500}.shIn small{display:block;font-size:12px;color:var(--mute);margin:10px 10px 2px;font-weight:600}
@@ -244,7 +258,7 @@ details summary{cursor:pointer;font-weight:600}
 .myW.half .nList{margin-top:4px}.nA{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.nA span{display:block;font-weight:600;line-height:1.45}.nA small{color:var(--mute);font-size:12.5px}.nA:hover span{text-decoration:underline}
 @media(max-width:900px){.nWrap{grid-template-columns:minmax(0,1fr)}}
 /* ── 정문(내 구단·내 선수) ── */
-body.dk{--bg:#0B1626;--panel:#101E32;--ink:#F4F1EA;--mute:#A9B4C4;--line:#22344F;--soft:#16263D;--ghost:#2A3F5F;--sh:none;--skyInk:#8FB0DD;--redInk:#FF5A6B}
+body.dk{--up:#3DD6A8;--down:#FFB454;--bg:#0B1626;--panel:#101E32;--ink:#F4F1EA;--mute:#A9B4C4;--line:#22344F;--soft:#16263D;--ghost:#2A3F5F;--sh:none;--skyInk:#8FB0DD;--redInk:#FF5A6B}
 body.dk .myW{border:1px solid var(--line)}
 .myHero{background:#0B1626;color:#F4F1EA;border-radius:20px;padding:28px clamp(18px,3vw,36px);display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;margin-bottom:16px;border:1px solid #1B2C45}
 .myHero .ey{margin:0 0 10px;font:700 12px "Space Grotesk","Noto Sans KR";letter-spacing:.16em;color:#FF5A6B}
@@ -339,11 +353,11 @@ body.dk .myW{border:1px solid var(--line)}
 /* 추가 위젯 */
 .mpChips.sm{margin:0 0 10px}.mpChips.sm button{min-height:34px;padding:0 10px;font-size:12.5px}
 .ydL{display:flex;flex-direction:column;gap:8px}.ydR{display:flex;gap:10px;align-items:flex-start}.ydR b{font-weight:800}.ydR small{color:var(--mute);font-size:11.5px}.ydR p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
-.ydW{flex:0 0 auto;min-width:48px;text-align:center;font:700 13px "Space Grotesk";padding:4px 6px;border-radius:8px}.ydW.up{background:rgb(108 196 161/.18);color:#3E9C78}.ydW.dn{background:rgb(90 107 133/.18);color:var(--mute)}
-body.dk .ydW.up,.myFeat .ydW.up{color:#6CC4A1}
+.ydW{flex:0 0 auto;min-width:48px;text-align:center;font:700 13px "Space Grotesk";padding:4px 6px;border-radius:8px}.ydW.up{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)}.ydW.dn{background:rgb(90 107 133/.18);color:var(--mute)}
+body.dk .ydW.up,.myFeat .ydW.up{color:var(--up)}
 b.hot{color:var(--redInk)}
-.stK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.stK small{display:block;color:var(--mute);font-size:11.5px}.stK b{font:700 24px "Space Grotesk"}.stK b.up{color:#3E9C78}.stK b.dn{color:var(--redInk)}
-body.dk .stK b.up,.myFeat .stK b.up{color:#6CC4A1}
+.stK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.stK small{display:block;color:var(--mute);font-size:11.5px}.stK b{font:700 24px "Space Grotesk"}.stK b.up{color:var(--up)}.stK b.dn{color:var(--down)}
+body.dk .stK b.up,.myFeat .stK b.up{color:var(--up)}
 .stL{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px}.stL small{color:var(--mute)}
 .luG{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.luG.h{grid-template-columns:1fr 1fr;gap:10px}
 .luL{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}.luL li{display:flex;gap:8px;align-items:baseline;font-size:14px}.luL span{min-width:30px;font:700 11.5px "Space Grotesk";color:var(--mute)}.luL b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.luC{margin:0;font-weight:700;font-size:14px}
@@ -366,6 +380,26 @@ mark.ph{background:rgb(233 185 73/.25);color:inherit;padding:0 3px;border-radius
 .legal h2{margin:0 0 14px;font-size:24px}.legal h3{margin:22px 0 6px;font-size:16px}.legal ul,.legal ol{margin:0;padding-left:20px}.legal li{margin:4px 0}.legal code{font-size:13px;background:var(--soft);padding:1px 5px;border-radius:4px}
 .lgW{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:13px;color:var(--mute)}
 @media(max-width:760px){.lgF{margin-bottom:90px}}
+
+.myTop{margin:4px 0 14px}.myTop .ey{margin:0 0 8px;font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.16em;color:var(--mute);font-weight:700}
+.myTop h2{margin:0;font-size:clamp(22px,2.6vw,32px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.mySince{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px 0;margin:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.mySince .ey{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.16em;color:var(--mute);font-weight:700}.mySince span{color:var(--mute)}.mySince b{color:var(--ink);font-weight:600;margin-left:2px}.mySince b.up{color:var(--up)}
+.mySince small{flex:1 1 100%;font-size:12px;color:var(--mute)}
+.myNow .nw{display:flex;flex-wrap:wrap;gap:22px 44px;align-items:center;justify-content:space-between}.myNow .nwL{flex:1 1 420px;min-width:0}
+.myNow .nwT{margin:8px 0 0;font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:600}.myNow .nwS{margin:10px 0 0;font-size:15.5px;line-height:1.7;color:#A9B4C4}
+.myNow .nwC{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 22px;border-radius:999px;background:#F4F1EA;color:#0B1626;font-weight:700;text-decoration:none}
+.myNow .nwK{flex:0 1 440px;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.myNow .nwK small{display:block;font-size:13px;color:#A9B4C4}.myNow .nwK b{display:block;margin-top:4px;font-size:22px;font-weight:600;white-space:nowrap}
+.mySetup{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px);max-width:880px;margin:8px auto 0}
+.mySetup .ey{margin:0 0 6px;font-size:12px;letter-spacing:.12em;color:var(--mute);font-weight:700}.mySetup h2{margin:0;font-size:clamp(24px,3vw,30px)}.mySetup .d{margin:8px 0 6px;color:var(--mute)}
+.suS{padding:18px 0;border-top:1px solid var(--line);margin-top:14px}.suH{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:700;font-size:16px}.suH b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}.suH small{font-weight:400;color:var(--mute);font-size:13px}
+.suL{margin:6px 0 6px;font-size:13px;color:var(--mute)}.suMs,.suP{display:flex;flex-wrap:wrap;gap:6px}
+.suM,.suP button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ghost);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.suM[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.suM:disabled{opacity:.45;cursor:default}.suP button small{color:var(--mute);font-weight:400}
+.suGo{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;padding-top:16px;border-top:1px solid var(--line)}.suGo button{min-height:46px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}.suGo .skip{border:1px solid var(--ghost);background:transparent;color:var(--ink)}.suGo .go{border:0;background:#C8102E;color:#fff}.suGo .go:disabled{opacity:.45;cursor:default}.suGo small{flex:1 1 100%;text-align:right;color:var(--mute);font-size:12px}
+.lgF .ver{margin-top:10px;font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-size:12.5px;letter-spacing:.02em}
+@media(max-width:760px){.myNow .nwK{grid-template-columns:repeat(3,minmax(0,1fr))}.myNow .nwK b{font-size:18px}.suGo button{flex:1}}
+body.vh .bar>div:first-child{display:none}body.vh .bar{justify-content:flex-end;margin-bottom:8px}
+.myNow .myTeamN{font-size:15px;margin:0}.myNow .myTeamN a{font-size:15px}.myNow .myTeamN i{width:10px;height:10px}
 </style>
 </head>
 <body>
@@ -381,27 +415,23 @@ mark.ph{background:rgb(233 185 73/.25);color:inherit;padding:0 3px;border-radius
  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
 </svg>
 <div class="app">
-<aside>
-  <div class="logo"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="38" y="8" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="68" y="8" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="8" y="38" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="38" y="38" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="68" y="38" width="24" height="24" rx="5" fill="#E5384A"/><rect x="8" y="68" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="38" y="68" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="68" y="68" width="24" height="24" rx="5" fill="#F4F1EA"/></svg><div><b>CLUTCH<span style="color:#FF5A6B">BOX</span></b><small>나만의 KBO 데이터 분석</small></div></div>
-  <div class="tri" aria-hidden="true"><i style="background:#F4F1EA"></i><i style="background:#C8102E"></i><i style="background:#FF5A6B"></i></div>
-  <nav class="nav" id="nav">
-    <a href="#home"><svg class="i"><use href="#i-home"/></svg>홈</a>
-    <a href="#league"><svg class="i"><use href="#i-rank"/></svg>리그 한눈에</a>
-    <a href="#standings"><svg class="i"><use href="#i-rank"/></svg>팀 순위</a>
-    <a href="#review"><svg class="i"><use href="#i-cup"/></svg>시즌 결산</a>
-    <a href="#hitters"><svg class="i"><use href="#i-bat"/></svg>타자 기록</a>
-    <a href="#pitchers"><svg class="i"><use href="#i-ball"/></svg>투수 기록</a>
-    <a href="#player"><svg class="i"><use href="#i-user"/></svg>선수 · 관심 선수</a>
-    <div class="grp">2027 시즌</div>
-    <a href="#stove"><svg class="i"><use href="#i-swap"/></svg>스토브리그</a>
-    <a href="#pre27" class="soon"><svg class="i"><use href="#i-cal"/></svg>시범경기<em>준비 중</em></a>
-    <a href="#reg27" class="soon"><svg class="i"><use href="#i-cal"/></svg>정규시즌<em>준비 중</em></a>
+<header class="top"><div class="topIn">
+  <a class="logo" href="#home" aria-label="CLUTCHBOX 홈"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="38" y="8" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="68" y="8" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="8" y="38" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="38" y="38" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="68" y="38" width="24" height="24" rx="5" fill="#E5384A"/><rect x="8" y="68" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="38" y="68" width="24" height="24" rx="5" fill="#F4F1EA"/><rect x="68" y="68" width="24" height="24" rx="5" fill="#F4F1EA"/></svg><div><b>CLUTCH<span style="color:#FF5A6B">BOX</span></b><small>나만의 KBO 데이터 분석</small></div></a>
+  <nav class="nav" id="nav" aria-label="주요 메뉴">
+    <a href="#home">홈</a>
+    <a href="#standings">순위</a>
+    <a href="#hitters" data-also="pitchers">기록</a>
+    <a href="#stove">스토브리그</a>
+    <a href="#league" class="sec"><svg class="i"><use href="#i-rank"/></svg>리그 한눈에</a>
+    <a href="#review" class="sec"><svg class="i"><use href="#i-cup"/></svg>시즌 결산</a>
+    <a href="#player" class="sec"><svg class="i"><use href="#i-user"/></svg>선수 · 관심 선수</a>
+    <a href="#about" class="sec"><svg class="i"><use href="#i-rank"/></svg>지표 안내</a>
+    <a href="#pre27" class="sec soon"><svg class="i"><use href="#i-cal"/></svg>시범경기<em>준비 중</em></a>
+    <a href="#reg27" class="sec soon"><svg class="i"><use href="#i-cal"/></svg>정규시즌<em>준비 중</em></a>
+    <button type="button" class="moreD" id="moreD" data-also="league review player about pre27 reg27" aria-haspopup="dialog" aria-expanded="false">더보기<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
   </nav>
-  <div class="myTeamS" id="myTeamS"></div>
-  <button type="button" class="inst" id="inst" aria-describedby="instHelp"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Windows 앱 설치</button>
-  <p class="instHelp" id="instHelp" hidden></p>
-  <div class="foot" id="foot">KBO 기록실 데이터</div>
-</aside>
+  <div class="topR"><button type="button" class="inst" id="inst" aria-describedby="instHelp"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>앱 설치</button><p class="instHelp" id="instHelp" hidden></p></div>
+</div></header>
 
 <main>
   <div class="recSw" id="recSw" hidden><a href="#hitters">타자 기록</a><a href="#pitchers">투수 기록</a></div>
@@ -504,7 +534,7 @@ mark.ph{background:rgb(233 185 73/.25);color:inherit;padding:0 3px;border-radius
 <nav class="tabbar" id="tabbar" aria-label="메뉴">
   <a href="#home"><svg class="i"><use href="#i-home"/></svg>홈</a><a href="#standings"><svg class="i"><use href="#i-rank"/></svg>순위</a><a href="#hitters" data-also="pitchers"><svg class="i"><use href="#i-bat"/></svg>기록</a><a href="#stove"><svg class="i"><use href="#i-swap"/></svg>스토브</a><button type="button" id="moreB" data-also="league review player pre27 reg27" aria-haspopup="dialog" aria-expanded="false"><svg class="i"><use href="#i-more"/></svg>더보기</button>
 </nav>
-<div class="sheet" id="more" hidden><div class="shBg" id="moreBg"></div><div class="shIn" role="dialog" aria-label="더보기"><div class="shGrip"></div><div id="moreL"></div></div></div>
+<div class="sheet" id="more" hidden><div class="shBg" id="moreBg"></div><div class="shIn" role="dialog" aria-label="더보기"><div class="shGrip"></div><div id="moreL"></div><p class="shFoot" id="foot">KBO 기록실 데이터</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1069,7 +1099,7 @@ function metricMini(){const recs=myRecs(),out=[];
       out.push(`<div class="mmR"><span><button type="button" class="pn" data-p="${esc(x.R.k)}">${esc(x.R.n)}</button><small>${esc(m[0])}</small></span><b>${m[2](v)}</b><i><em style="width:${pc==null?0:Math.max(4,pc*100).toFixed(0)}%;background:${pc==null?'var(--ghost)':pc>=.8?'#FF5A6B':pc>=.5?'#E9B949':pc>=.2?'#8FB0DD':'#5A6B85'}"></em></i></div>`)}}
   return out.length?`<div class="mmL">${out.join('')}</div><p class="nt">타자·투수 첫 번째 지표 · 막대는 리그 안 위치</p>`:'<div class="myEmpty sm">관심 선수를 추가해 주세요.</div>'}
 const MYW={
-  team:{ey:'MY TEAM',t:'내 구단',d:'순위 · 최근 10경기 · 승률',body(o){const team=myTeam(),Y=myY();if(!team)return'<div class="myEmpty">왼쪽 메뉴에서 응원 구단을 고르면 순위와 최근 흐름이 나와요.</div>';
+  team:{ey:'MY TEAM',t:'내 구단',d:'순위 · 최근 10경기 · 승률',body(o){const team=myTeam(),Y=myY();if(!team)return'<div class="myEmpty">더보기 메뉴에서 응원 구단을 고르면 순위와 최근 흐름이 나와요.</div>';
     const r=D.st[Y].find(x=>x[1]===team),post=D.post[Y],fin=!!(post&&post.champ);
     if(o.half)return`<p class="myTeamN sm"><i style="background:${TC(team)}"></i><a href="#team-${team}">${esc(TN(team))}</a></p><div class="tmH"><b>${r[0]}<small>위</small></b><span>${f3(r[6])}<small>승률</small></span></div><p class="tmS">최근 10경기 ${esc(r[8])} · ${Y}${fin?' 최종':''}</p>`;
     return`<p class="myTeamN"><i style="background:${TC(team)}"></i><a href="#team-${team}">${esc(TF(team,Y))}</a></p><div class="myK">
@@ -1113,7 +1143,7 @@ function myMetricBody(o){
 // ── 추가 위젯 10개 ──
 let CLUTCH=null,clutchTried=false;
 function clutchLoad(){if(clutchTried)return;clutchTried=true;fetch('clutch.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{CLUTCH=j||false;if(route()==='home')render()},()=>{CLUTCH=false;if(route()==='home')render()})}
-const myMD=d=>d?`${+d.slice(4,6)}.${+d.slice(6,8)}`:'',myNoT='<div class="myEmpty sm">왼쪽 메뉴에서 응원 구단을 먼저 골라 주세요.</div>';
+const myMD=d=>d?`${+d.slice(4,6)}.${+d.slice(6,8)}`:'',myNoT='<div class="myEmpty sm">더보기 메뉴에서 응원 구단을 먼저 골라 주세요.</div>';
 // 팀 시즌 합계 (타격 OPS·득점, 선발 ERA, 불펜 WPA, 수비 DRS, 주루 BsR, WAR)
 const MYTS={};
 function teamStats(y){if(MYTS[y])return MYTS[y];const T={};const g=t=>T[t]||(T[t]={t,PA:0,OPSx:0,R:0,ER:0,OUT:0,sER:0,sOUT:0,pWPA:0,BsR:0,DRS:0,WAR:0,HR:0});
@@ -1215,7 +1245,7 @@ Object.assign(MYW,{
 const PH=t=>`<mark class="ph">[${t}]</mark>`;
 const LEGAL_FOOT=()=>`<p><b>CLUTCHBOX</b>는 KBO 리그 기록을 보기 쉽게 정리한 <b>비공식 팬 서비스</b>예요. KBO, 각 구단, 대회 후원사와 제휴·후원 관계가 없고, 모든 명칭과 상표는 각 권리자에게 있어요.</p>
 <p>기록 출처: KBO 기록실(${esc(D&&D.updated||'')} 수집), 다음 스포츠 문자중계(타석별 승리 확률), MLB Stats API(일부 선수의 해외 기록), 언론사 스포츠 RSS(뉴스 제목·링크). wRC+, FIP, WAR, WPA, DRS 추정, 예상 라인업은 자체 계산·추정치이며 공식 기록이 아니에요.</p>
-<p><a href="#about">지표 안내 (계산 방식과 한계)</a> · 서비스에 회원가입·쿠키·방문 분석이 없고, 화면 설정은 이 브라우저에만 저장돼요.</p>`;
+<p><a href="#about">지표 안내 (계산 방식과 한계)</a> · 서비스에 회원가입·쿠키·방문 분석이 없고, 화면 설정은 이 브라우저에만 저장돼요.</p><p class="ver">CLUTCHBOX ${APPV} · ${SLOGAN}</p>`;
 const legalPage=(title,body)=>`<article class="legal"><p class="lgW">초안이에요. ${PH('대괄호')} 항목은 운영자가 채워야 하고, 게시 전 변호사 검토가 필요해요.</p><h2>${title}</h2>${body}</article>`;
 function privacyV(){$('v-privacy').innerHTML=legalPage('개인정보처리방침',`
 <p><b>CLUTCHBOX</b>(이하 "서비스")는 이용자의 개인정보를 소중히 여기며 「개인정보 보호법」 등 관련 법령을 지켜요.</p>
@@ -1245,34 +1275,84 @@ function aboutV(){$('v-about').innerHTML=`<article class="legal"><h2>지표 안�
 <h3>종합</h3><ul><li><b>WAR</b>: 타격·주루·수비(투수는 실점 억제)로 만든 득점 가치를 그해 리그의 1승당 득점으로 나눠 승리 수로 바꾼 값이에요.</li><li><b>WPA</b>: 다음 스포츠 문자중계에 나오는 타석 전후 승리 확률의 변화를 선수별로 더한 값이에요(2024년 이후). 승리 확률 자체는 다음 스포츠의 값이에요.</li></ul>
 <h3>예상·추정 정보</h3><ul><li><b>2027 예상 라인업·로테이션·마무리</b>: 2026 기록, 실제 출전 포지션·타순, 이동 현황을 바탕으로 한 예상이에요. 구단의 공식 발표가 아니고, *가 붙은 자리는 바뀔 가능성이 커요.</li><li><b>스토브리그 계약·이적</b>: 구단 발표와 언론 보도를 바탕으로 해요. 확정되지 않은 내용은 미계약·미정으로 표시해요. 오류 제보 창구는 준비 중이에요.</li><li><b>뉴스 키워드 지도</b>: 언론사 RSS의 기사 제목과 요약만으로 키워드를 뽑아 묶은 결과예요. 기사 본문은 저장하지 않아요.</li></ul>
 </article>`}
-const MYDEF={feat:'team',order:['yday','players','stove','topics','heads','metric','best','today','clutch','sched']};
+const APPV='v1.00.0',SLOGAN='냉철한 분석, 뜨거운 승부';
+const MYDEFS={game:['yday','players','metric','topics','heads','clutch','sched','best','today','stove'],rest:['yday','players','heads','topics','metric','clutch','best','today','sched','stove'],off:['stove','topics','heads','players','yday','metric','best','today','clutch','sched']};
+const SEASON_L={game:'경기일',rest:'경기 없는 날',off:'비시즌 · 스토브리그'};
+// 시즌 상태: 가장 최근 경기(어제의 승부처 데이터)가 4일 안이면 시즌 중. 월요일이나 이틀 이상 경기가 없으면 '경기 없는 날', 그 밖은 '경기일'. 미리보기는 ?season=game|rest|off
+function seasonState(){const q=new URLSearchParams(location.search).get('season');if(q&&MYDEFS[q])return q;const n=new Date(),d=CLUTCH&&CLUTCH.game&&CLUTCH.game.d;
+  if(d){const g=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)),diff=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-g)/864e5);if(diff>=0&&diff<=4)return n.getDay()===1||diff>=2?'rest':'game'}
+  return'off'}
+const MYDEF={feat:'team',get order(){return MYDEFS[seasonState()]}};
 const MYFULL={news:1};// 넓게 전용
 const MYHALF={topics:1,heads:1,favnews:1,team:1,clutch:1,sched:1,best:1,today:1,rank:1,rival:1,similar:1,career:1,radar:1};
 const myHalf=id=>{if(MYFULL[id])return false;const m=store.get('mySize',{});return id in m?m[id]==='half':!!MYHALF[id]};
-function myLay(){let f=store.get('myFeat',MYDEF.feat),o=store.get('myOrder',MYDEF.order);if(!store.get('myNewsSplit',false)){store.set('myNewsSplit',true);const i=o.indexOf('news');if(i>=0&&f!=='news'){o=[...o.slice(0,i),'topics','heads',...o.slice(i+1)];store.set('myOrder',o)}}if(f&&!MYW[f])f='';o=o.filter((x,i)=>MYW[x]&&x!==f&&o.indexOf(x)===i);return{f,o,off:Object.keys(MYW).filter(x=>x!==f&&!o.includes(x))}}
-const mySave=(f,o)=>{store.set('myFeat',f);store.set('myOrder',o)};
+function myLay(){const st=seasonState();let f=store.get('myFeat',MYDEF.feat);
+  if(!store.get('myNewsSplit',false)){store.set('myNewsSplit',true);let o0=store.get('myOrder',null);const i=o0?o0.indexOf('news'):-1;if(i>=0&&f!=='news'){o0=[...o0.slice(0,i),'topics','heads',...o0.slice(i+1)];store.set('myOrder',o0)}}
+  if(!store.get('myV1',false)){store.set('myV1',true);const o0=store.get('myOrder',null);if(o0)store.set('myOrd_'+st,o0)}// v1: 예전에 직접 바꾼 배치는 지금 시즌 상태의 배치로 이어 줘요
+  let o=store.get('myOrd_'+st,MYDEFS[st]);if(f&&!MYW[f])f='';o=o.filter((x,i)=>MYW[x]&&x!==f&&o.indexOf(x)===i);return{f,o,off:Object.keys(MYW).filter(x=>x!==f&&!o.includes(x))}}
+const mySave=(f,o)=>{store.set('myFeat',f);store.set('myOrd_'+seasonState(),o)};
 function myTeamBox(){const t=myTeam(),Y=myY(),box=$('myTeamS');if(!box||!D)return;
   box.innerHTML=t?`<small>내 구단</small><div class="row"><i style="background:${TC(t)}"></i><b>${esc(TN(t)||D.teams[t].n)}</b><button type="button" data-pickteam>바꾸기</button></div>`:`<small>내 구단</small><button type="button" class="go" data-pickteam>응원 구단 고르기</button>`}
+// 지난번 이후: 이 브라우저에 지난 방문 때 본 기사 링크와 스토브리그 상태를 저장해 두고, 이번 방문에서 달라진 수를 세요(한 번 열 때 한 번만 계산)
+let SINCE={news:undefined,stove:undefined};
+function sinceCalc(){
+  if(SINCE.stove===undefined&&D&&D.stove){const cur={};(D.stove.fa||[]).forEach(r=>cur['fa:'+r[0]+':'+r[1]]=r.slice(4).join('|'));(D.stove.fx||[]).forEach(r=>cur['fx:'+r[0]]=r[1]);(D.stove.mgr||[]).forEach(r=>cur['mg:'+r[0]]=r[1]+'|'+r[2]);
+    const old=store.get('seenStove',null);SINCE.stove=old?Object.keys(cur).filter(k=>old[k]!==cur[k]).length:null;store.set('seenStove',cur)}
+  if(SINCE.news===undefined&&NEWS&&NEWS.arts){const cur=NEWS.arts.map(a=>a[1]),old=store.get('seenNews',null);SINCE.news=old?cur.filter(u=>!old.includes(u)).length:null;store.set('seenNews',[...new Set([...cur,...(old||[])])].slice(0,400))}}
+function mySinceBar(st){sinceCalc();const n=SINCE.news,v=SINCE.stove,first=n===null||(st==='off'&&v===null);
+  const it=(l,x)=>x===undefined?`<span>${l} <b class="num">…</b></span>`:x===null?'':`<span>${l} <b class="num${x?' up':''}">${x}건</b></span>`;
+  return`<div class="mySince"><span class="ey">지난번 이후</span>${it('새 소식',n)}${st==='off'?it('스토브리그 변동',v):''}<small>${first?'처음 오셨네요. 다음에 오시면 그사이 새 소식과 변동을 세어 드려요. ':''}내 선수의 기록 변화는 시즌 중 기록이 쌓이면 여기에 표시돼요.</small></div>`}
+function myHeadline(st,team){const tn=team?esc(TN(team)):'내 구단';return st==='game'?`오늘은 ${tn} 경기가 있는 날이에요.`:st==='rest'?'오늘은 쉬어 가는 날이에요. 어제를 돌아볼까요?':`지금은 스토브리그, ${tn}의 겨울이에요.`}
+// 정문 첫 카드: 시즌 상태별 문구
+function myHeroTeam(st,team,ctl){const Y=myY(),r=D.st[Y].find(x=>x[1]===team);if(!r)return'';const tn=esc(TN(team)),post=D.post[Y],fin=!!(post&&post.champ);
+  const fa=(D.stove&&D.stove.fa||[]).filter(x=>x[1]===team),faDone=fa.filter(x=>x[4]==='계약').length;
+  const H={game:{t:`오늘 ${tn} 경기가 있어요.`,s:'상대와 선발 투수는 2027 일정 데이터가 들어오면 여기에 나와요. 내 선수들의 최근 기록은 아래에서 볼 수 있어요.',c:['#hitters','기록 보기']},
+    rest:{t:`오늘은 ${tn} 경기가 없어요.`,s:'어제 경기의 큰 장면과 내 선수들의 기록을 아래에서 확인해 보세요.',c:['#review','시즌 결산 보기']},
+    off:{t:`${Y} 시즌이 끝났어요. ${tn}의 겨울을 확인하세요.`,s:`${fa.length?`우리 구단 FA ${fa.length}명 중 ${faDone}명이 계약했어요. `:''}외국인 선수·영입·방출 소식은 스토브리그에서, 올해 내 선수들의 성적은 아래에서 볼 수 있어요.`,c:['#stove','스토브리그 보기']}}[st];
+  const K=st==='off'?[[`${fin?'최종 ':''}순위`,r[0]+'위'],['시즌 성적',`${r[3]}승 ${r[4]}패${r[5]?' '+r[5]+'무':''}`],['승률',f3(r[6])]]:[['순위',r[0]+'위'],['최근 10경기',esc(r[8])],['승률',f3(r[6])]];
+  return`<section class="myHero myFeat myNow"><div class="wh"><div><p class="ey">MY TEAM · ${SEASON_L[st]}</p></div>${ctl}</div><div class="nw"><div class="nwL"><p class="myTeamN"><i style="background:${TC(team)}"></i><a href="#team-${team}">${esc(TF(team,Y))}</a></p><p class="nwT">${H.t}</p><p class="nwS">${H.s}</p><a class="nwC" href="${H.c[0]}">${H.c[1]}</a></div><div class="nwK">${K.map(k=>`<div><small>${k[0]}</small><b class="num">${k[1]}</b></div>`).join('')}</div></div></section>`}
+// 첫 설정 (응원 구단 1개, 관심 선수 최대 3명, 지표는 타자·투수 각 최대 4개)
+let SU=null;
+function mySetup(){const Y=myY(),codes=D.st[Y].map(r=>r[1]);if(!SU)SU={t:'',p:[],mh:mySel('h').map(m=>m[0]),mp:mySel('p').map(m=>m[0])};
+  const nm=id=>{const r=[...D.H,...D.P].filter(x=>x.id===id).sort((a,b)=>b.y-a.y)[0];return r?esc(r.n)+' <small>'+esc(TNy(r.t,r.y))+'</small>':esc(id)};
+  const chips=(k,L,sel)=>L.slice(0,10).map(m=>`<button type="button" class="suM" data-su-m="${k}|${m[0]}" aria-pressed="${sel.includes(m[0])}"${!sel.includes(m[0])&&sel.length>=MYMAX?' disabled':''}>${m[0]}</button>`).join('');
+  return`<section class="mySetup"><p class="ey">처음 오셨네요 · 3단계면 끝나요</p><h2>내 정문을 만들어요</h2><p class="d">고른 내용은 이 브라우저에만 저장되고, 나중에 언제든 바꿀 수 있어요.</p>
+  <div class="suS"><p class="suH"><b>1</b>응원 구단</p><div class="myChips">${codes.map(c=>`<button type="button" data-su-t="${c}" aria-pressed="${c===SU.t}"><i style="background:${TC(c)}"></i>${esc(TNy(c,Y))}</button>`).join('')}</div></div>
+  <div class="suS"><p class="suH"><b>2</b>관심 선수 <small>최대 3명 · 건너뛰어도 돼요</small></p>${SU.p.length?`<div class="suP">${SU.p.map(id=>`<button type="button" data-su-rm="${esc(id)}" aria-label="빼기">${nm(id)} ×</button>`).join('')}</div>`:''}${SU.p.length<3?`<div class="myAdd"><input id="suQ" type="search" placeholder="이름으로 찾기" aria-label="관심 선수 찾기" autocomplete="off"><div class="sugg" id="suSugg"></div></div>`:''}</div>
+  <div class="suS"><p class="suH"><b>3</b>먼저 볼 지표 <small>타자·투수 각 최대 ${MYMAX}개</small></p><p class="suL">타자</p><div class="suMs">${chips('h',MYMH,SU.mh)}</div><p class="suL">투수</p><div class="suMs">${chips('p',MYMP,SU.mp)}</div></div>
+  <div class="suGo"><button type="button" class="skip" data-su-skip="1">건너뛰기</button><button type="button" class="go" data-su-go="1"${SU.t?'':' disabled'}>내 정문 열기</button>${SU.t?'':'<small>응원 구단을 고르면 열 수 있어요</small>'}</div></section>`}
 function myV(){
+  clutchLoad();newsLoad();const st=seasonState();
+  if(!myTeam()&&!store.get('mySetup',false)&&!myPick){$('my').innerHTML=mySetup()+`<p class="myFoot">CLUTCHBOX ${APPV} · ${SLOGAN}</p>`;suBind();return}
   const Y=myY(),team=myTeam(),dark=store.get('myTheme','dark')==='dark',{f,o,off}=myLay(),codes=D.st[Y].map(r=>r[1]);
   const ctl=(id,big)=>myEd?`<div class="ctl">${big?`<button type="button" data-down="${id}">내리기</button>`:`<button type="button" data-mv="${id}|-1" aria-label="${MYW[id].t} 위로">↑</button><button type="button" data-mv="${id}|1" aria-label="${MYW[id].t} 아래로">↓</button>${MYFULL[id]?'':`<button type="button" data-sz="${id}">${myHalf(id)?'넓게':'절반'}</button>`}<button type="button" data-feat="${id}">크게</button>`}<button type="button" class="hd" data-hd="${id}">숨김</button></div>`:'';
-  const pick=(!team||myPick)?`<div class="myHero myPickH"><div style="flex:1 1 360px;min-width:0"><p class="ey">나만의 KBO 데이터 분석</p><h2>먼저 <em>응원 구단</em>을 골라 주세요.</h2><p class="d">한 번만 고르면 돼요. 나중에 왼쪽 메뉴(휴대폰은 더보기)에서 바꿀 수 있어요.</p></div>
+  const pick=(!team||myPick)?`<div class="myHero myPickH"><div style="flex:1 1 360px;min-width:0"><p class="ey">나만의 KBO 데이터 분석</p><h2>먼저 <em>응원 구단</em>을 골라 주세요.</h2><p class="d">한 번만 고르면 돼요. 나중에 더보기 메뉴에서 바꿀 수 있어요.</p></div>
     <div class="pk"><div class="myChips">${codes.map(c=>`<button type="button" data-mt="${c}" aria-pressed="${c===team}"><i style="background:${TC(c)}"></i>${esc(TNy(c,Y))}</button>`).join('')}</div>${team?'<button type="button" class="skip" data-mt="">그대로 두기</button>':''}</div></div>`:'';
-  const feat=f?`<section class="myHero myFeat"><div class="wh"><div><p class="ey">${MYW[f].ey}</p><h2>${MYW[f].t}</h2></div>${ctl(f,1)}</div><div class="fb">${MYW[f].body({big:1})}</div></section>`:(myEd?'<div class="myEmpty" style="margin-bottom:16px">타이틀 위젯이 비어 있어요. 아래 위젯의 "크게"를 누르면 여기로 올라와요.</div>':'');
-  $('my').innerHTML=pick+`<div class="myTools"><button type="button" id="myTh" aria-pressed="${dark}">${dark?'다크 모드 켜짐':'다크 모드 꺼짐'}</button><button type="button" id="myEd" aria-pressed="${myEd}">${myEd?'편집 완료':'위젯 편집'}</button></div>`
+  const feat=f==='team'&&team?myHeroTeam(st,team,ctl(f,1)):f?`<section class="myHero myFeat"><div class="wh"><div><p class="ey">${MYW[f].ey}</p><h2>${MYW[f].t}</h2></div>${ctl(f,1)}</div><div class="fb">${MYW[f].body({big:1})}</div></section>`:(myEd?'<div class="myEmpty" style="margin-bottom:16px">타이틀 위젯이 비어 있어요. 아래 위젯의 "크게"를 누르면 여기로 올라와요.</div>':'');
+  $('my').innerHTML=pick+`<div class="myTop"><p class="ey">내가 고른 선수, 내가 정한 기준</p><h2>${myHeadline(st,team)}</h2></div>`+mySinceBar(st)+`<div class="myTools"><button type="button" id="myTh" aria-pressed="${dark}">${dark?'다크 모드 켜짐':'다크 모드 꺼짐'}</button><button type="button" id="myEd" aria-pressed="${myEd}">${myEd?'편집 완료':'위젯 편집'}</button></div>`
   +(myEd?`<div class="myEdit"><div><b>위젯 편집 중</b> · ↑ ↓로 순서, "절반·넓게"로 크기, "크게"로 맨 위 타이틀 위젯, 숨김으로 치워 두기</div>${off.length?`<div class="addL"><small>위젯 추가</small>${off.map(x=>`<button type="button" data-add-w="${x}"><b>+ ${MYW[x].t}</b><span>${MYW[x].d}</span></button>`).join('')}</div>`:''}<button type="button" id="myRst" class="rst">기본 배치로</button></div>`:'')
   +feat+`<div class="myG${myEd?' ed':''}">${o.map(id=>`<section class="myW${myHalf(id)?' half':''}"><div class="wh"><div><p class="ey">${MYW[id].ey}</p><h3>${MYW[id].t}</h3></div>${ctl(id)}</div>${MYW[id].body(myHalf(id)?{half:1}:{})}</section>`).join('')}</div>`
   +(!myEd&&off.length?`<button type="button" class="myMore" id="myEdGo">+ 위젯 추가 (${off.length}개 숨김)</button>`:'')
-  +`<p class="myFoot">리그 전체 순위와 시즌 결산은 <a href="#league">전체 대시보드</a>에서 볼 수 있어요.<br>CLUTCHBOX · 비공식 팬 분석 도구로, KBO 및 각 구단과 무관합니다. © 2026 CLUTCHBOX.</p>`;
+  +`<p class="myFoot">리그 전체 순위와 시즌 결산은 <a href="#league">전체 대시보드</a>에서 볼 수 있어요.<br>CLUTCHBOX ${APPV} · ${SLOGAN}</p>`;
   const q=$('myQ'),box=$('mySugg');if(q){
   q.oninput=()=>{const t=q.value.trim();if(!t){box.style.display='none';return}const seen=new Map();[...D.H,...D.P].forEach(r=>{if(r.n.includes(t)){const o=seen.get(r.id);if(!o||o.y<r.y)seen.set(r.id,r)}});
     const L=[...seen.values()].sort((a,b)=>b.y-a.y).slice(0,8);box.innerHTML=L.length?L.map(r=>`<button type="button" data-add="${esc(r.id)}"><span>${favs.includes(r.id)?'★ ':''}${esc(r.n)}</span><span style="color:var(--mute);font-weight:400">${esc(TNy(r.t,r.y))} · ${r.y}</span></button>`).join(''):'<div class="empty" style="padding:12px">찾는 선수가 없어요</div>';box.style.display='block'};
   q.onkeydown=e=>{if(e.key==='Enter'){const b=box.querySelector('button');b&&b.click()}if(e.key==='Escape')box.style.display='none'}}
 }
+function suBind(){const q=$('suQ'),box=$('suSugg');if(!q)return;
+  q.oninput=()=>{const t=q.value.trim();if(!t){box.style.display='none';return}const seen=new Map();[...D.H,...D.P].forEach(r=>{if(r.n.includes(t)){const o=seen.get(r.id);if(!o||o.y<r.y)seen.set(r.id,r)}});
+    const L=[...seen.values()].sort((a,b)=>b.y-a.y).slice(0,8);box.innerHTML=L.length?L.map(r=>`<button type="button" data-su-add="${esc(r.id)}"><span>${esc(r.n)}</span><span style="color:var(--mute);font-weight:400">${esc(TNy(r.t,r.y))} · ${r.y}</span></button>`).join(''):'<div class="empty" style="padding:12px">찾는 선수가 없어요</div>';box.style.display='block'};
+  q.onkeydown=e=>{if(e.key==='Enter'){const b=box.querySelector('button');b&&b.click()}if(e.key==='Escape')box.style.display='none'}}
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-pickteam]')){myPick=true;if(route()!=='home')location.hash='#home';else render();window.scrollTo({top:0});return}
   const t=e.target.closest('#my button');if(!t||t.classList.contains('pn'))return;const d=t.dataset,{f,o}=myLay();
-  if(d.mt!=null){if(d.mt)store.set('myTeam',d.mt);myPick=false}
+  if(d.suT){SU.t=d.suT}
+  else if(d.suAdd){if(!SU.p.includes(d.suAdd)&&SU.p.length<3)SU.p.push(d.suAdd)}
+  else if(d.suRm){SU.p=SU.p.filter(x=>x!==d.suRm)}
+  else if(d.suM){const[k,l]=d.suM.split('|'),a=k==='h'?SU.mh:SU.mp,i=a.indexOf(l);if(i>=0)a.splice(i,1);else if(a.length<MYMAX)a.push(l)}
+  else if(d.suSkip){store.set('mySetup',true)}
+  else if(d.suGo){if(!SU.t)return;store.set('myTeam',SU.t);favs=[...new Set([...favs,...SU.p])];store.set('favs',favs);store.set('myMH',SU.mh);store.set('myMP',SU.mp);store.set('mySetup',true);SU=null;window.scrollTo({top:0})}
+  else if(d.mt!=null){if(d.mt)store.set('myTeam',d.mt);myPick=false}
   else if(d.add){if(!favs.includes(d.add)){favs=[...favs,d.add];store.set('favs',favs)}}
   else if(d.rv)store.set('myRival',d.rv);
   else if(d.fk){const[k,v]=d.fk.split('|');store.set(k,v)}
@@ -1310,11 +1390,11 @@ function render0(){setTimeout(fitTL,0);
   const v=route();
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#nav a,#tabbar a,#recSw a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
-  document.querySelectorAll('#tabbar [data-also]').forEach(a=>{if(a.dataset.also.split(' ').includes(v))a.classList.add('on');else if(a.tagName==='BUTTON')a.classList.remove('on')});
+  document.querySelectorAll('#tabbar [data-also],#nav [data-also]').forEach(a=>{if(a.dataset.also.split(' ').includes(v))a.classList.add('on');else if(a.tagName==='BUTTON')a.classList.remove('on')});
   $('recSw').hidden=!(v==='hitters'||v==='pitchers');
   $('title').textContent=v==='team'?D.teams[S.tc].full:VIEWS[v][0];
   $('sub').textContent=v==='stove'?`${((LU&&LU.asof)||'').replace(/-/g,'.')} 기준 · 구단 발표와 보도`:/27$/.test(v)?'개막 전 · 일정과 기록은 아직 없어요':`${S.y} 신한 SOL KBO 리그 · KBO 기록실 (${D.updated} 수집)`;
-  const lgV=['privacy','terms','about'].includes(v);$('seasons').style.display=v==='stove'||v==='home'||lgV||/27$/.test(v)?'none':'';if(v==='home')$('sub').textContent='나만의 KBO 데이터 분석';if(lgV)$('sub').textContent='CLUTCHBOX · 비공식 팬 서비스';document.body.classList.toggle('dk',v==='home'&&store.get('myTheme','dark')==='dark');
+  const lgV=['privacy','terms','about'].includes(v);$('seasons').style.display=v==='stove'||v==='home'||lgV||/27$/.test(v)?'none':'';if(v==='home')$('sub').textContent='나만의 KBO 데이터 분석';if(lgV)$('sub').textContent='CLUTCHBOX · 비공식 팬 서비스';document.body.classList.toggle('dk',v==='home'&&store.get('myTheme','dark')==='dark');document.body.classList.toggle('vh',v==='home');
   seasonsBar();myTeamBox();VIEWS[v][1]();$('lgF').innerHTML=LEGAL_FOOT();
 }
 document.addEventListener('click',e=>{
@@ -1366,9 +1446,10 @@ function sortTable(th){
 document.addEventListener('click',e=>{const th=e.target.closest('table.st thead th');if(th)sortTable(th)});
 document.addEventListener('keydown',e=>{const th=e.target.closest&&e.target.closest('table.st thead th');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sortTable(th)}});
 new MutationObserver(()=>document.querySelectorAll('table.st thead th:not([tabindex])').forEach(th=>{th.tabIndex=0;th.setAttribute('aria-label',th.textContent+' 기준 정렬')})).observe(document.body,{childList:true,subtree:true});
-(()=>{const sh=$('more'),btn=$('moreB'),close=()=>{sh.hidden=true;btn.setAttribute('aria-expanded','false')};
-  btn.onclick=()=>{const cur=(location.hash||'#home').split('/')[0],pick=h=>{const a=document.querySelector(`#nav a[href="${h}"]`);if(!a)return'';const c=a.cloneNode(true);c.classList.toggle('on',h===cur);return c.outerHTML};
-    $('moreL').innerHTML=`<a href="#home" data-pickteam><svg class="i"><use href="#i-home"/></svg>내 구단 ${myTeam()?'바꾸기 · '+esc(TN(myTeam())):'고르기'}</a>`+pick('#league')+pick('#review')+pick('#player')+'<small>2027 시즌</small>'+pick('#pre27')+pick('#reg27');sh.hidden=false;btn.setAttribute('aria-expanded','true')};
+(()=>{const sh=$('more');let btn=$('moreB');const close=()=>{sh.hidden=true;btn.setAttribute('aria-expanded','false')};
+  const open=b=>{btn=b;const cur=(location.hash||'#home').split('/')[0],pick=h=>{const a=document.querySelector(`#nav a[href="${h}"]`);if(!a)return'';const c=a.cloneNode(true);c.classList.toggle('on',h===cur);return c.outerHTML};
+    $('moreL').innerHTML=`<a href="#home" data-pickteam><svg class="i"><use href="#i-home"/></svg>내 구단 ${myTeam()?'바꾸기 · '+esc(TN(myTeam())):'고르기'}</a>`+pick('#league')+pick('#review')+pick('#player')+pick('#about')+'<small>2027 시즌</small>'+pick('#pre27')+pick('#reg27');sh.hidden=false;btn.setAttribute('aria-expanded','true')};
+  $('moreB').onclick=()=>open($('moreB'));$('moreD').onclick=()=>sh.hidden?open($('moreD')):close();
   $('moreBg').onclick=close;$('moreL').addEventListener('click',e=>{if(e.target.closest('a'))close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
 // 앱 안 뒤로가기: 화면을 옮길 때마다 몇 단계 들어왔는지 기록해, 처음 연 화면이 아니면 제목 왼쪽에 ← 버튼
 (()=>{const b=$('backB');let d=0;try{if(!history.state||history.state.d==null)history.replaceState({d:0},'');d=history.state.d}catch(e){}
