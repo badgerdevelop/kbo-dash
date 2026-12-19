@@ -227,7 +227,8 @@ details summary{cursor:pointer;font-weight:600}
 .nTabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:700}
 .nTabs button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .nWrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
-.nG{width:100%;height:auto;display:block;background:var(--soft);border-radius:14px;border:1px solid var(--line)}.nG text{font:600 11px "Noto Sans KR";fill:var(--ink)}.nG text.hb{font-weight:800;font-size:12.5px}
+.nG{width:100%;height:330px;display:block;background:#0B1626;border-radius:14px;border:1px solid var(--line);cursor:grab;touch-action:pan-y}
+@media(max-width:760px),(pointer:coarse){.nG{height:260px;cursor:default;touch-action:auto}}.nG text{font:600 11px "Noto Sans KR";fill:var(--ink)}.nG text.hb{font-weight:800;font-size:12.5px}
 .nTp{display:flex;flex-direction:column;gap:6px}.nTp small,.nList small{color:var(--mute);font-size:12.5px}
 .nTp button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13.5px;font-weight:600}
 .nTp button span{font:700 12px "Space Grotesk";color:var(--mute);margin-right:2px}.nTp button i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:2px}
@@ -956,6 +957,45 @@ function teamV(){
 // ── 내 소식: 뉴스 키워드 지도 (news.json, 네이버 검색 API 제목·요약 기반) ──
 let NEWS=null,newsTried=false;const NLAY={};
 const NCOL=['#FF5A6B','#8FB0DD','#E9B949','#6CC4A1','#C49BE8','#F08A4B'];
+// 키워드 연결망 2D 글로우: 직접 짠 작은 물리 엔진(반발·스프링·중심·충돌). PC는 끌기·마우스 강조·숨쉬기·빛 입자, 휴대폰은 한 번만 그린 정지 화면
+const NGD={},NPOS={},NG=new Map();const NGLOW=['#FF6B7A','#7FB4FF','#FFD25A','#5FE3B0','#C59BFF','#FF9A55'];
+const ngLite=()=>matchMedia('(max-width:760px),(pointer:coarse),(prefers-reduced-motion:reduce)').matches;
+function ngMount(){NG.forEach((o,c)=>{if(!c.isConnected){cancelAnimationFrame(o.raf);o.io&&o.io.disconnect();NG.delete(c)}});
+  document.querySelectorAll('canvas.nG[data-ng]').forEach(c=>{if(!NG.has(c))ngStart(c)})}
+function ngStart(c){const key=c.dataset.ng,D0=NGD[key];if(!D0)return;const{g,tp}=D0,lite=ngLite();
+  const r0=devicePixelRatio||1,w=c.clientWidth||600,h=c.clientHeight||330;c.width=w*r0;c.height=h*r0;const x=c.getContext('2d');x.setTransform(r0,0,0,r0,0,0);
+  const mf=Math.max(...g.n.map(q=>q[1])),old=NPOS[key]||{};
+  const N=g.n.map((q,i)=>{const o=old[q[0]],s=D0.P[i];return{i,t:q[0],tp:q[2],r:3+8*Math.sqrt(q[1]/mf),hub:g.hub.includes(q[0]),x:o?o[0]*w:s.x/600*w,y:o?o[1]*h:s.y/330*h,vx:0,vy:0}});
+  const L=g.e.map(([a,b,wt])=>({a:N[a],b:N[b],w:wt})),nb=N.map(()=>new Set());L.forEach(e=>{nb[e.a.i].add(e.b.i);nb[e.b.i].add(e.a.i)});
+  const on=i=>tp<0||N[i].tp===tp,sp=Math.min(w,h)/3.4;let alpha=old.__?.15:1,hov=-1,drag=null;
+  function tick(){const n=N.length;for(let i=0;i<n;i++){const p=N[i];for(let j=i+1;j<n;j++){const q=N[j];let dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy||.01,d=Math.sqrt(d2);const f=-2600*alpha/d2,m=p.r+q.r+10;let fx=dx/d*f,fy=dy/d*f;if(d<m){const k=(m-d)/d*.5;fx-=dx*k;fy-=dy*k}p.vx+=fx;p.vy+=fy;q.vx-=fx;q.vy-=fy}}
+    L.forEach(e=>{const dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.hypot(dx,dy)||1,k=(d-sp)/d*.04*alpha*Math.min(2,.5+e.w*.15);e.a.vx+=dx*k;e.a.vy+=dy*k;e.b.vx-=dx*k;e.b.vy-=dy*k});
+    N.forEach(p=>{p.vx+=(w/2-p.x)*.0015*alpha;p.vy+=(h/2-p.y)*.003*alpha;if(p===drag)return;p.vx*=.82;p.vy*=.82;p.x=Math.max(p.r+16,Math.min(w-p.r-40,p.x+p.vx));p.y=Math.max(p.r+12,Math.min(h-p.r-10,p.y+p.vy))});
+    alpha=Math.max(drag?.3:0,alpha*.985)}
+  function draw(now){x.fillStyle='#0B1626';x.fillRect(0,0,w,h);const lit=i=>hov<0?on(i):(i===hov||nb[hov].has(i));
+    x.globalCompositeOperation='lighter';
+    L.forEach(e=>{const sh=lit(e.a.i)&&lit(e.b.i),hi=hov>=0&&sh;const gr=x.createLinearGradient(e.a.x,e.a.y,e.b.x,e.b.y),al=sh?(hi?'cc':'66'):'14';gr.addColorStop(0,NGLOW[e.a.tp%6]+al);gr.addColorStop(1,NGLOW[e.b.tp%6]+al);x.strokeStyle=gr;x.lineWidth=Math.min(2.4,.5+e.w*.18)*(hi?1.4:1);x.beginPath();x.moveTo(e.a.x,e.a.y);x.lineTo(e.b.x,e.b.y);x.stroke();
+      if(!lite&&sh&&(hi||e.w>=4)){const t=(now/1600+e.a.i*.17)%1;x.fillStyle='#ffffffb0';x.beginPath();x.arc(e.a.x+(e.b.x-e.a.x)*t,e.a.y+(e.b.y-e.a.y)*t,1.2,0,7);x.fill()}});
+    N.forEach(p=>{const l=lit(p.i),pu=lite?1:1+.1*Math.sin(now/650+p.i),R=p.r*(lite?2:2.6)*pu,c=NGLOW[p.tp%6];const gr=x.createRadialGradient(p.x,p.y,0,p.x,p.y,R);gr.addColorStop(0,c+(l?'c0':'30'));gr.addColorStop(.35,c+(l?'50':'12'));gr.addColorStop(1,c+'00');x.fillStyle=gr;x.beginPath();x.arc(p.x,p.y,R,0,7);x.fill();x.fillStyle=l?'#fff':'#ffffff40';x.beginPath();x.arc(p.x,p.y,Math.max(1.6,p.r*.42),0,7);x.fill();
+      if(p.hub&&l){x.strokeStyle=c+'cc';x.lineWidth=1.2;x.beginPath();x.arc(p.x,p.y,p.r+5,0,7);x.stroke()}});
+    x.globalCompositeOperation='source-over';x.textBaseline='middle';
+    const lab=N.filter(p=>hov>=0?lit(p.i):(on(p.i)&&(p.hub||p.r>(lite?7.5:6.2))));
+    lab.forEach(p=>{const big=p.hub||p.i===hov;x.font=`${big?700:500} ${big?(lite?12:12.5):(lite?10.5:11)}px "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif`;x.lineWidth=3;x.strokeStyle='#0B1626cc';x.strokeText(p.t,p.x+p.r+4,p.y);x.fillStyle=big?'#fff':'rgba(226,234,250,.86)';x.fillText(p.t,p.x+p.r+4,p.y)})}
+  const fit=()=>{const xs=N.map(p=>p.x),ys=N.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);N.forEach(p=>{p.x=24+(p.x-x0)/Math.max(1,x1-x0)*(w-24-64);p.y=20+(p.y-y0)/Math.max(1,y1-y0)*(h-40);p.vx=p.vy=0})};
+  if(!old.__){for(let k=0;k<300;k++)tick();fit();alpha=.04}
+  const save=()=>{const o={__:1};N.forEach(p=>o[p.t]=[p.x/w,p.y/h]);NPOS[key]=o};
+  if(lite){save();draw(0);NG.set(c,{});return}
+  const S={raf:0,vis:true};NG.set(c,S);
+  const loop=now=>{if(alpha>.002||drag)tick();draw(now);S.raf=S.vis&&!document.hidden?requestAnimationFrame(loop):0};
+  S.io=new IntersectionObserver(es=>{S.vis=es[0].isIntersecting;if(S.vis&&!S.raf&&c.isConnected)S.raf=requestAnimationFrame(loop)});S.io.observe(c);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.vis&&!S.raf&&c.isConnected)S.raf=requestAnimationFrame(loop)});
+  const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]},hit=([px,py])=>{let best=-1,bd=18*18;N.forEach(p=>{const d=(p.x-px)**2+(p.y-py)**2;if(d<Math.max(bd,(p.r+4)**2)&&d<bd+(p.r+4)**2){bd=d;best=p.i}});return best};
+  c.addEventListener('pointermove',e=>{const q=pt(e);if(drag){drag.x=q[0];drag.y=q[1];return}const i=hit(q);hov=i;c.style.cursor=i>=0?'grab':'default'});
+  c.addEventListener('pointerleave',()=>{if(!drag)hov=-1});
+  c.addEventListener('pointerdown',e=>{const i=hit(pt(e));if(i<0)return;drag=N[i];hov=i;alpha=Math.max(alpha,.35);c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'});
+  const up=()=>{if(!drag)return;drag=null;save();c.style.cursor='grab'};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  const sv=setInterval(()=>{if(!c.isConnected)return clearInterval(sv);save()},1500);
+  S.raf=requestAnimationFrame(loop)}
 function newsLoad(){if(newsTried)return;newsTried=true;fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{NEWS=j||false;if(route()==='home')render()},()=>{NEWS=false;if(route()==='home')render()}).catch(e=>console.error(e))}
 function newsLayout(key,g){if(NLAY[key])return NLAY[key];const n=g.n.length,W=600,H=330;let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
   const P=g.n.map((_,i)=>({x:W/2+Math.cos(i*2.4)*(40+i*3),y:H/2+Math.sin(i*2.4)*(30+i*2.2),dx:0,dy:0}));const k=Math.sqrt(W*H/n)*1.1;
@@ -978,8 +1018,7 @@ function newsBody(team){
   let g=NEWS.g[sc];if(!g)return head+'<div class="myEmpty">기사가 적어 키워드 지도를 그리지 못했어요.</div>'+foot;
   const ge=[...g.e].sort((x,y)=>y[2]-x[2]).slice(0,g.n.length*1.8|0),used=[...new Set(ge.flat().filter((_,i)=>i%3<2))].sort((x,y)=>x-y),mp=new Map(used.map((o,i)=>[o,i]));g={...g,n:used.map(i=>g.n[i]),e:ge.map(([a,b,w])=>[mp.get(a),mp.get(b),w])};const P=newsLayout(sc,g),mf=Math.max(...g.n.map(x=>x[1]));
   const on=i=>tp<0||g.n[i][2]===tp;
-  const svg=`<svg class="nG" viewBox="0 0 600 330" role="img" aria-label="키워드 연결망: 함께 나온 키워드끼리 선으로 이었어요">${g.e.map(([a,b,w])=>`<line x1="${P[a].x.toFixed(1)}" y1="${P[a].y.toFixed(1)}" x2="${P[b].x.toFixed(1)}" y2="${P[b].y.toFixed(1)}" stroke="${NCOL[g.n[a][2]%6]}" stroke-opacity="${on(a)&&on(b)?Math.min(.55,.12+w*.05):.04}" stroke-width="${Math.min(3,.6+w*.25)}"/>`).join('')}
-  ${g.n.map((x,i)=>{const r=4+10*Math.sqrt(x[1]/mf);return`<g opacity="${on(i)?1:.18}"><circle cx="${P[i].x.toFixed(1)}" cy="${P[i].y.toFixed(1)}" r="${r.toFixed(1)}" fill="${NCOL[x[2]%6]}"/>${r>6.5||g.hub.includes(x[0])?`<text x="${(P[i].x+r+3).toFixed(1)}" y="${(P[i].y+4).toFixed(1)}" class="${g.hub.includes(x[0])?'hb':''}">${esc(x[0])}</text>`:''}</g>`}).join('')}</svg>`;
+  NGD[sc]={g,tp,P};const svg=`<canvas class="nG" data-ng="${sc}" role="img" aria-label="키워드 연결망: 함께 나온 키워드끼리 선으로 이었어요. 주요 키워드 ${esc(g.n.slice(0,6).map(x=>x[0]).join(', '))}"></canvas>`;
   const tps=`<div class="nTp"><small>주요 주제 · 함께 나오는 키워드 묶음</small>${g.tp.map((t,i)=>`<button type="button" data-ntp="${i}" aria-pressed="${tp===i}"><span>${i+1}</span>${t.map(w=>`${esc(w)}<i style="background:${NCOL[i%6]}"></i>`).join(' ')}</button>`).join('')}
   ${g.hub.length?`<small style="margin-top:10px">핵심 키워드 · 서로 다른 주제를 가장 많이 잇는 말</small><div class="nKw">${g.hub.map(w=>`<i>${esc(w)}</i>`).join('')}</div>`:''}</div>`;
   const pool=NEWS.arts.filter(a=>sc==='all'||a[4].includes(sc)),T=tp>=0?g.tp[tp]:null;
@@ -1234,7 +1273,7 @@ const POS={};let lastV=null,navPop=false,restTok=0;['wheel','touchstart','keydow
 addEventListener('popstate',()=>{navPop=true});
 addEventListener('scroll',()=>{if(lastV)POS[location.hash||'#home']=scrollY},{passive:true});
 document.addEventListener('click',()=>{if(lastV)POS[location.hash||'#home']=scrollY},true);// 화면을 옮기기 직전 위치를 확실히 남김
-function render(){const v=route(),same=v===lastV,y=scrollY,h=location.hash||'#home',t=POS[h];render0();
+function render(){const v=route(),same=v===lastV,y=scrollY,h=location.hash||'#home',t=POS[h];render0();ngMount();
   if(same)scrollTo(0,y);
   else if(t!=null&&(navPop||v==='home')){const tk=++restTok,go=()=>{if(tk===restTok&&Math.abs(scrollY-t)>2)scrollTo(0,t)};requestAnimationFrame(go);setTimeout(go,120);setTimeout(go,450)}
   else if(lastV)scrollTo(0,0);// 새로 연 화면은 맨 위부터
