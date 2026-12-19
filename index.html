@@ -1151,7 +1151,7 @@ Object.assign(MYW,{
 const PH=t=>`<mark class="ph">[${t}]</mark>`;
 const LEGAL_FOOT=()=>`<p><b>CLUTCHBOX</b>는 KBO 리그 기록을 보기 쉽게 정리한 <b>비공식 팬 서비스</b>예요. KBO, 각 구단, 대회 후원사와 제휴·후원 관계가 없고, 모든 명칭과 상표는 각 권리자에게 있어요.</p>
 <p>기록 출처: KBO 기록실(${esc(D&&D.updated||'')} 수집), 다음 스포츠 문자중계(타석별 승리 확률), MLB Stats API(일부 선수의 해외 기록), 언론사 스포츠 RSS(뉴스 제목·링크). wRC+, FIP, WAR, WPA, DRS 추정, 예상 라인업은 자체 계산·추정치이며 공식 기록이 아니에요.</p>
-<p>문의·정정 요청: ${PH('이메일')} · <a href="#about">지표 안내</a> · <a href="#privacy">개인정보처리방침</a> · <a href="#terms">이용약관</a></p>`;
+<p><a href="#about">지표 안내 (계산 방식과 한계)</a> · 서비스에 회원가입·쿠키·방문 분석이 없고, 화면 설정은 이 브라우저에만 저장돼요.</p>`;
 const legalPage=(title,body)=>`<article class="legal"><p class="lgW">초안이에요. ${PH('대괄호')} 항목은 운영자가 채워야 하고, 게시 전 변호사 검토가 필요해요.</p><h2>${title}</h2>${body}</article>`;
 function privacyV(){$('v-privacy').innerHTML=legalPage('개인정보처리방침',`
 <p><b>CLUTCHBOX</b>(이하 "서비스")는 이용자의 개인정보를 소중히 여기며 「개인정보 보호법」 등 관련 법령을 지켜요.</p>
@@ -1179,8 +1179,8 @@ function aboutV(){$('v-about').innerHTML=`<article class="legal"><h2>지표 안�
 <h3>투수</h3><ul><li><b>FIP</b>: (13×피홈런 + 3×(볼넷+사구) − 2×탈삼진) ÷ 이닝 + 상수. 상수는 그해 리그 평균자책점에 맞춰요.</li><li><b>K-BB%</b>: 상대 타석 대비 탈삼진 비율 − 볼넷 비율.</li></ul>
 <h3>수비·주루</h3><ul><li><b>수비 득점(FLD)</b>: 포지션별로 처리한 타구(내야 어시스트, 외야 풋아웃), 실책, 병살, 외야 보살, 포수 도루 저지·포일을 리그 평균과 비교해요. 출전 이닝이 적으면 평균 쪽으로 당겨요.</li><li><b>DRS 추정</b>: 문자중계 타구 문구로 포지션별 아웃 처리 비율을 리그 평균과 비교한 값이에요. 실제 DRS(타구 위치·속도 추적 데이터)와는 다른 근사치예요.</li><li><b>주루 득점(BsR)</b>: 도루 +0.2, 도루 실패 −0.42, 주루사·견제사 −0.45를 출루 기회당 리그 평균과 비교해요.</li></ul>
 <h3>종합</h3><ul><li><b>WAR</b>: 타격·주루·수비(투수는 실점 억제)로 만든 득점 가치를 그해 리그의 1승당 득점으로 나눠 승리 수로 바꾼 값이에요.</li><li><b>WPA</b>: 다음 스포츠 문자중계에 나오는 타석 전후 승리 확률의 변화를 선수별로 더한 값이에요(2024년 이후). 승리 확률 자체는 다음 스포츠의 값이에요.</li></ul>
-<h3>예상·추정 정보</h3><ul><li><b>2027 예상 라인업·로테이션·마무리</b>: 2026 기록, 실제 출전 포지션·타순, 이동 현황을 바탕으로 한 예상이에요. 구단의 공식 발표가 아니고, *가 붙은 자리는 바뀔 가능성이 커요.</li><li><b>스토브리그 계약·이적</b>: 구단 발표와 언론 보도를 바탕으로 해요. 확정되지 않은 내용은 미계약·미정으로 표시해요. 오류는 ${PH('이메일')}로 알려 주시면 확인 후 고칠게요.</li><li><b>뉴스 키워드 지도</b>: 언론사 RSS의 기사 제목과 요약만으로 키워드를 뽑아 묶은 결과예요. 기사 본문은 저장하지 않아요.</li></ul>
-<p class="lgW" style="margin-top:20px">${PH('산식 세부 공개 범위')}: 위 설명은 요약이에요. 계수와 보정 방법을 더 자세히 공개할지는 운영자가 정해 주세요.</p></article>`}
+<h3>예상·추정 정보</h3><ul><li><b>2027 예상 라인업·로테이션·마무리</b>: 2026 기록, 실제 출전 포지션·타순, 이동 현황을 바탕으로 한 예상이에요. 구단의 공식 발표가 아니고, *가 붙은 자리는 바뀔 가능성이 커요.</li><li><b>스토브리그 계약·이적</b>: 구단 발표와 언론 보도를 바탕으로 해요. 확정되지 않은 내용은 미계약·미정으로 표시해요. 오류 제보 창구는 준비 중이에요.</li><li><b>뉴스 키워드 지도</b>: 언론사 RSS의 기사 제목과 요약만으로 키워드를 뽑아 묶은 결과예요. 기사 본문은 저장하지 않아요.</li></ul>
+</article>`}
 const MYDEF={feat:'team',order:['yday','players','stove','news','metric','best','today','clutch','sched']};
 const MYHALF={team:1,clutch:1,sched:1,best:1,today:1,rank:1,rival:1,similar:1,career:1,radar:1};
 const myHalf=id=>{const m=store.get('mySize',{});return id in m?m[id]==='half':!!MYHALF[id]};
@@ -1227,7 +1227,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='myTh')store.set('myTheme',store.get('myTheme','dark')==='dark'?'light':'dark');
   else return;
   render()});
-const VIEWS={home:['홈',myV],league:['리그 한눈에',home],standings:['팀 순위',standings],hitters:['타자 기록',hittersV],pitchers:['투수 기록',pitchersV],player:['선수 · 관심 선수',playerV],stove:['2027 스토브리그',stove],review:['시즌 결산',review],team:['팀',teamV],pre27:['2027 시범경기',()=>soonV('pre')],privacy:['개인정보처리방침',privacyV],terms:['이용약관',termsV],about:['지표 안내',aboutV],reg27:['2027 정규시즌',()=>{if(D.seasons.includes(2027)){S.y=2027;location.replace('#league');return}soonV('reg')}]};
+const VIEWS={home:['홈',myV],league:['리그 한눈에',home],standings:['팀 순위',standings],hitters:['타자 기록',hittersV],pitchers:['투수 기록',pitchersV],player:['선수 · 관심 선수',playerV],stove:['2027 스토브리그',stove],review:['시즌 결산',review],team:['팀',teamV],pre27:['2027 시범경기',()=>soonV('pre')],about:['지표 안내',aboutV],reg27:['2027 정규시즌',()=>{if(D.seasons.includes(2027)){S.y=2027;location.replace('#league');return}soonV('reg')}]};
 function route(){const v=(location.hash||'#home').slice(1);if(v.startsWith('player/')){try{S.pid=decodeURIComponent(v.slice(7))}catch(e){}return'player'}const m=v.match(/^team-(\w+)$/);if(m&&D.teams[m[1]]){S.tc=m[1];return'team'}return VIEWS[v]?v:'home'}
 function render(){setTimeout(fitTL,0);
   const v=route();
