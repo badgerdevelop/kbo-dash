@@ -326,6 +326,29 @@ body.dk .myW{border:1px solid var(--line)}
 .mmR span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mmR .pn{font:inherit;font-weight:700;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}.mmR small{color:var(--mute);font-size:11px;margin-left:6px}
 .mmR b{font:700 16px "Space Grotesk"}.mmR i{grid-column:1/-1;display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.mmR i em{display:block;height:100%}
 @media(max-width:760px){.myG{gap:10px}.myW.half{padding:14px}.myW.half .ey{font-size:10px}.myW.half h3{font-size:14px}.myW:not(.half) .myK{grid-template-columns:repeat(2,minmax(0,1fr))}.tmH b{font-size:30px}.tmH span{font-size:16px}.myW.half .ctl{flex-direction:column}.myW.half .wh{flex-direction:column}}
+
+/* 추가 위젯 */
+.mpChips.sm{margin:0 0 10px}.mpChips.sm button{min-height:34px;padding:0 10px;font-size:12.5px}
+.ydL{display:flex;flex-direction:column;gap:8px}.ydR{display:flex;gap:10px;align-items:flex-start}.ydR b{font-weight:800}.ydR small{color:var(--mute);font-size:11.5px}.ydR p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+.ydW{flex:0 0 auto;min-width:48px;text-align:center;font:700 13px "Space Grotesk";padding:4px 6px;border-radius:8px}.ydW.up{background:rgb(108 196 161/.18);color:#3E9C78}.ydW.dn{background:rgb(90 107 133/.18);color:var(--mute)}
+body.dk .ydW.up,.myFeat .ydW.up{color:#6CC4A1}
+b.hot{color:var(--redInk)}
+.stK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.stK small{display:block;color:var(--mute);font-size:11.5px}.stK b{font:700 24px "Space Grotesk"}.stK b.up{color:#3E9C78}.stK b.dn{color:var(--redInk)}
+body.dk .stK b.up,.myFeat .stK b.up{color:#6CC4A1}
+.stL{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px}.stL small{color:var(--mute)}
+.luG{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.luG.h{grid-template-columns:1fr 1fr;gap:10px}
+.luL{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}.luL li{display:flex;gap:8px;align-items:baseline;font-size:14px}.luL span{min-width:30px;font:700 11.5px "Space Grotesk";color:var(--mute)}.luL b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.luC{margin:0;font-weight:700;font-size:14px}
+.rdr{width:100%;max-width:320px;display:block;margin:0 auto}.rdG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.rdT{display:flex;flex-direction:column;gap:8px}.rdT div{display:flex;align-items:baseline;gap:10px}.rdT small{width:34px;color:var(--mute);font-size:12.5px}.rdT b{font:700 18px "Space Grotesk";width:40px}.rdT span{color:var(--mute);font-size:13px}
+.rkS{width:100%;display:block}
+.rvT{display:flex;flex-direction:column;gap:2px}.rvT>div{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}.rvT>div:first-child{border-top:0}
+.rvT>div>:first-child{text-align:right}.rvT small{color:var(--mute);font-size:11.5px;text-align:center;min-width:44px}.rvT b{font:700 17px "Space Grotesk";color:var(--mute)}.rvT b.hot{color:var(--ink)}.rvH span{font-weight:800;font-size:14px}
+.crR{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;margin:4px 0}.crR small{color:var(--mute);font-size:11.5px;font-weight:700}.spk{width:100%;height:36px;display:block}
+.crY{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin-top:10px}.crY small{display:block;color:var(--mute);font-size:11px}.crY b{font:700 17px "Space Grotesk";display:block}.crY span{font-size:11.5px;color:var(--mute)}
+.tdC{display:flex;flex-direction:column;gap:4px;padding:6px 0}.tdC small{color:var(--mute);font-size:12.5px;font-weight:700}.tdC b{font:700 22px "Space Grotesk","Noto Sans KR";line-height:1.3}.tdC span{color:var(--mute);font-size:13px}
+.myFeat .tdC b{font-size:clamp(26px,3.4vw,40px)}
+.tdN{margin-top:10px;font:inherit;font-size:13px;font-weight:700;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+@media(max-width:760px){.rdG{grid-template-columns:1fr}.luG{grid-template-columns:1fr}.luG.h{grid-template-columns:1fr}.stK b{font-size:19px}.tdC b{font-size:17px}.myW.half .stK{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1010,8 +1033,109 @@ function myMetricBody(o){
   return`<div class="mpTop"><span class="nt" style="margin:0">막대 = 같은 시즌 리그 안 위치 (타자 150타석, 투수 30이닝 이상과 비교)</span><button type="button" data-mpick aria-pressed="${myMPick}">${myMPick?'닫기':'지표 고르기'}</button></div>${pickUI}`
     +(recs.length?block('h',H,'타자')+block('p',P,'투수'):'<div class="myEmpty">관심 선수를 추가하면 고른 지표로 비교해 드려요.</div>')
     +`<p class="nt"><span class="lg" style="background:#FF5A6B"></span>상위 20% <span class="lg" style="background:#E9B949"></span>상위 50% <span class="lg" style="background:#8FB0DD"></span>하위 50% <span class="lg" style="background:#5A6B85"></span>하위 20% · ERA·FIP·WHIP·K%(타자)처럼 낮을수록 좋은 지표는 뒤집어 계산</p>`}
-const MYDEF={feat:'team',order:['players','news','metric','clutch','sched']};
-const MYHALF={team:1,clutch:1,sched:1};
+// ── 추가 위젯 10개 ──
+let CLUTCH=null,clutchTried=false;
+function clutchLoad(){if(clutchTried)return;clutchTried=true;fetch('clutch.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{CLUTCH=j||false;if(route()==='home')render()},()=>{CLUTCH=false;if(route()==='home')render()})}
+const myMD=d=>d?`${+d.slice(4,6)}.${+d.slice(6,8)}`:'',myNoT='<div class="myEmpty sm">왼쪽 메뉴에서 응원 구단을 먼저 골라 주세요.</div>';
+// 팀 시즌 합계 (타격 OPS·득점, 선발 ERA, 불펜 WPA, 수비 DRS, 주루 BsR, WAR)
+const MYTS={};
+function teamStats(y){if(MYTS[y])return MYTS[y];const T={};const g=t=>T[t]||(T[t]={t,PA:0,OPSx:0,R:0,ER:0,OUT:0,sER:0,sOUT:0,pWPA:0,BsR:0,DRS:0,WAR:0,HR:0});
+  hitters(y).forEach(h=>{const o=g(h.t);o.PA+=h.PA||0;o.OPSx+=(h.OPS||0)*(h.PA||0);o.R+=h.R||0;o.BsR+=h.BsR||0;o.WAR+=h.WAR||0;o.HR+=h.HR||0});
+  pitchers(y).forEach(p=>{const o=g(p.t);o.ER+=p.ER||0;o.OUT+=p.OUT||0;o.WAR+=p.WAR||0;if(p.GS>=p.G/2){o.sER+=p.ER||0;o.sOUT+=p.OUT||0}else o.pWPA+=p.WPA||0});
+  Object.entries((D.drs||{})[y]||{}).forEach(([k,v])=>{const t=k.split('|')[1];g(t).DRS+=Object.values(v).reduce((a,b)=>a+b,0)});
+  Object.values(T).forEach(o=>{o.OPS=o.PA?o.OPSx/o.PA:0;o.ERA=o.OUT?o.ER*27/o.OUT:0;o.sERA=o.sOUT?o.sER*27/o.sOUT:0});
+  const L=Object.values(T).filter(o=>D.st[y].some(r=>r[1]===o.t));
+  const rk=(f,asc)=>{const s=[...L].sort((a,b)=>asc?a[f]-b[f]:b[f]-a[f]);s.forEach((o,i)=>o['rk_'+f]=i+1)};
+  rk('OPS');rk('sERA',1);rk('pWPA');rk('DRS');rk('BsR');rk('WAR');rk('R');rk('ER',1);
+  return MYTS[y]={by:Object.fromEntries(L.map(o=>[o.t,o])),n:L.length}}
+const MYAX=[['타격','OPS',f3],['선발','sERA',f2],['불펜','pWPA',mySg],['수비','DRS',v=>(v>0?'+':'')+v.toFixed(1)],['주루','BsR',v=>(v>0?'+':'')+v.toFixed(1)]];
+function radarSVG(o,n,col,size){const S=size,c=S/2,R=S/2-34,k=MYAX.length,pt=(i,r)=>[c+r*Math.sin(2*Math.PI*i/k),c-r*Math.cos(2*Math.PI*i/k)];
+  const ring=f=>MYAX.map((_,i)=>pt(i,R*f).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const val=MYAX.map((a,i)=>pt(i,R*Math.max(.08,(n+1-o['rk_'+a[1]])/n)).map(v=>v.toFixed(1)).join(',')).join(' ');
+  return`<svg viewBox="0 0 ${S} ${S}" class="rdr" role="img" aria-label="팀 강점 레이더">${[1,.66,.33].map(f=>`<polygon points="${ring(f)}" fill="none" stroke="var(--line)"/>`).join('')}${MYAX.map((_,i)=>{const[x,y]=pt(i,R);return`<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/>`}).join('')}
+  <polygon points="${val}" fill="${col}" fill-opacity=".28" stroke="${col}" stroke-width="2"/>${MYAX.map((a,i)=>{const[x,y]=pt(i,R+18);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="var(--ink)">${a[0]} ${o['rk_'+a[1]]}위</text>`}).join('')}</svg>`}
+function rankSVG(teams,yrs,big,half){const W=half?320:600,H=big?230:half?190:170,px=28,py=16,n=10,x=i=>px+(W-2*px)*i/Math.max(1,yrs.length-1),y=r=>py+(H-2*py)*(r-1)/(n-1);
+  const lines=teams.map(t=>{const pts=yrs.map((yy,i)=>{const r=(D.st[yy]||[]).find(z=>z[1]===t);return r?[x(i),y(r[0]),r[0],yy]:null});
+    const segs=[];let cur=[];pts.forEach(p=>{if(p)cur.push(p);else if(cur.length){segs.push(cur);cur=[]}});if(cur.length)segs.push(cur);
+    return segs.map(s=>`<polyline points="${s.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${TC(t)}" stroke-width="${t===teams[0]?3:2}" ${t===teams[0]?'':'stroke-dasharray="5 4"'}/>`).join('')+pts.filter(Boolean).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${t===teams[0]?4:3}" fill="${TC(t)}"><title>${p[3]} ${esc(TNy(t,p[3]))} ${p[2]}위</title></circle>`).join('')});
+  return`<svg viewBox="0 0 ${W} ${H+18}" class="rkS" role="img" aria-label="순위 흐름">${[1,5,10].map(r=>`<line x1="${px}" x2="${W-px}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line)"/><text x="4" y="${y(r)+4}" font-size="11" fill="var(--mute)">${r}위</text>`).join('')}${lines.join('')}${yrs.map((yy,i)=>i%(yrs.length>8?2:1)===0||i===yrs.length-1?`<text x="${x(i)}" y="${H+14}" text-anchor="middle" font-size="11" fill="var(--mute)">${String(yy).slice(2)}</text>`:'').join('')}</svg>`}
+const mySpark=(vals,col,h=36)=>{const v=vals.map(x=>x==null?0:x),mx=Math.max(.1,...v.map(Math.abs)),W=Math.max(60,v.length*16);return`<svg viewBox="0 0 ${W} ${h}" class="spk" preserveAspectRatio="none">${v.map((x,i)=>{const bh=Math.abs(x)/mx*(h/2-2);return`<rect x="${i*16+3}" y="${x>=0?h/2-bh:h/2}" width="10" height="${Math.max(1,bh).toFixed(1)}" rx="2" fill="${x>=0?col:'#5A6B85'}"/>`}).join('')}<line x1="0" x2="${W}" y1="${h/2}" y2="${h/2}" stroke="var(--line)"/></svg>`};
+// 비슷한 선수: 같은 기준을 넘긴 2010–2026 모든 시즌과 지표 거리(표준화)
+const MYSIM={};
+function simPool(kind){if(MYSIM[kind])return MYSIM[kind];const F=kind==='h'?['AVG','OBP','SLG','ISO','BBp','Kp']:['ERA','FIP','WHIP','Kp','BBp'];
+  const L=(kind==='h'?D.H.filter(r=>r.PA>=300):D.P.filter(r=>r.OUT>=270)).filter(r=>F.every(f=>r[f]!=null&&isFinite(r[f])));
+  const st=F.map(f=>{const v=L.map(r=>r[f]),m=v.reduce((a,b)=>a+b,0)/v.length,sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/v.length)||1;return[m,sd]});
+  return MYSIM[kind]={F,L,st}}
+function similar(r,kind,n){const{F,L,st}=simPool(kind);const z=x=>F.map((f,i)=>(x[f]-st[i][0])/st[i][1]);const a=z(r);
+  return L.filter(x=>x.id!==r.id).map(x=>{const b=z(x);return{x,d:Math.sqrt(a.reduce((s,v,i)=>s+(v-b[i])**2,0))}}).sort((p,q)=>p.d-q.d).slice(0,n)}
+const myPickFav=(key,recs)=>{const k=store.get(key,'');return recs.find(x=>x.R.k===k)||recs[0]};
+const myFavChips=(key,recs,cur)=>recs.length>1?`<div class="mpChips sm">${recs.map(x=>`<button type="button" data-fk="${key}|${esc(x.R.k)}" aria-pressed="${x===cur}">${esc(x.R.n)}</button>`).join('')}</div>`:'';
+// 오늘의 기록 카드: 내 구단 역대 기록을 날짜마다 돌려 가며
+function todayFacts(t){const F=[],S=D.seasons.filter(y=>D.st[y]);
+  const bw=S.map(y=>({y,r:D.st[y].find(z=>z[1]===t)})).filter(o=>o.r).sort((a,b)=>b.r[6]-a.r[6])[0];if(bw)F.push(['구단 최고 승률 시즌',`${bw.y}년 ${bw.r[3]}승 ${bw.r[4]}패 · 승률 ${f3(bw.r[6])}`,`그해 ${bw.r[0]}위`]);
+  const ch=S.filter(y=>PO(y).champ===t);F.push(['한국시리즈 우승',ch.length?`${ch.length}회 (2010년 이후)`:'2010년 이후 아직 없음',ch.length?ch.join(' · '):'']);
+  const hs=D.H.filter(h=>h.t===t),ps=D.P.filter(p=>p.t===t);
+  const top=(L,f)=>L.filter(r=>r[f]!=null).sort((a,b)=>b[f]-a[f])[0];
+  let r=top(hs,'WAR');if(r)F.push(['구단 타자 최고 시즌 WAR',`${r.n} ${fW(r.WAR)}`,`${r.y}년 · OPS ${f3(r.OPS)}`]);
+  r=top(ps,'WAR');if(r)F.push(['구단 투수 최고 시즌 WAR',`${r.n} ${fW(r.WAR)}`,`${r.y}년 · ERA ${f2(r.ERA)}`]);
+  r=top(hs,'HR');if(r)F.push(['구단 한 시즌 최다 홈런',`${r.n} ${r.HR}개`,`${r.y}년`]);
+  r=top(ps,'SO');if(r)F.push(['구단 한 시즌 최다 탈삼진',`${r.n} ${r.SO}개`,`${r.y}년`]);
+  r=top(hs,'WPA');if(r)F.push(['구단 타자 최고 시즌 WPA',`${r.n} ${mySg(r.WPA)}`,`${r.y}년 · 2025년 이후 문자중계 기준`]);
+  return F}
+let myTodayOff=0;
+Object.assign(MYW,{
+  yday:{ey:'CLUTCH MOMENTS',t:'어제의 승부처',d:'최근 경기에서 승리 확률을 가장 크게 바꾼 장면',body(o){
+    if(CLUTCH===null){clutchLoad();return'<div class="myEmpty sm">불러오는 중…</div>'}
+    if(!CLUTCH)return'<div class="myEmpty sm">장면 데이터가 아직 없어요.</div>';
+    const t=myTeam(),tm=t&&CLUTCH.team[t],n=o.half?3:5;
+    const L=tm?tm.top:CLUTCH.day,head=tm?`${myMD(tm.d)} ${tm.home?'홈':'원정'} vs ${esc(TN(tm.opp))} · <b class="${tm.win?'hot':''}">${tm.win?'승':'패'}</b>`:`${myMD(CLUTCH.last)} 리그 전체`;
+    const row=x=>{const good=t?(x.bt===t)===(x.w>0):x.w>0;return`<div class="ydR"><span class="ydW ${good?'up':'dn'}">${x.w>0?'+':''}${(x.w*100).toFixed(0)}%</span><div><b>${esc(x.b)}</b> <small>${esc(TN(x.bt))} · ${esc(x.inn)}</small>${o.half?'':`<p>${esc(x.txt)} <small>(투수 ${esc(x.p)})</small></p>`}</div></div>`};
+    return`<p class="mnS">${head}</p><div class="ydL">${L.slice(0,n).map(row).join('')}</div><p class="nt">${t?'내 구단의 가장 최근 경기':'가장 최근 경기일'}${CLUTCH.last<'20270301'?' · 비시즌이라 2026 시즌 마지막 경기예요':''}. 숫자는 그 타석이 공격 팀의 승리 확률을 바꾼 크기${t?' (초록은 내 구단에 유리)':''}.</p>`}},
+  stove:{ey:'STOVE LEAGUE',t:'스토브리그 현황',d:'내 구단 FA·외국인·이적 한눈에',body(o){const t=myTeam();if(!t)return myNoT;
+    const fa=(D.stove&&D.stove.fa)||[],mine=fa.filter(r=>r[1]===t||r[5]===t);
+    const stay=mine.filter(r=>r[1]===t&&r[5]===t),gone=mine.filter(r=>r[1]===t&&r[5]&&r[5]!==t),came=mine.filter(r=>r[1]!==t&&r[5]===t),wait=mine.filter(r=>r[1]===t&&r[4]==='미계약');
+    const Lt=LU&&LU.teams&&LU.teams[t];
+    const k=`<div class="stK"><div><small>잔류</small><b>${stay.length}</b></div><div><small>영입</small><b class="up">${came.length}</b></div><div><small>이탈</small><b class="dn">${gone.length}</b></div><div><small>미계약</small><b>${wait.length}</b></div></div>`;
+    if(o.half)return k+(Lt?`<p class="tmS">${esc(Lt.in).slice(0,60)}${Lt.in.length>60?'…':''}</p>`:'');
+    const li=(r,tag)=>`<li><b>${esc(r[0])}</b> <small>${esc(r[2])} · ${tag}${r[6]?' · '+esc(r[6]):''}</small></li>`;
+    return k+`<ul class="stL">${came.map(r=>li(r,esc(TN(r[1]))+'에서 영입')).join('')}${stay.map(r=>li(r,'잔류')).join('')}${gone.map(r=>li(r,esc(TN(r[5]))+'로 이적')).join('')}${wait.map(r=>li(r,'미계약')).join('')}</ul>`
+      +(Lt?`<p class="nt"><b>들어옴</b> ${esc(Lt.in)}<br><b>나감</b> ${esc(Lt.out)}</p>`:'')+`<p class="nt"><a href="#stove">스토브리그 전체 보기 →</a></p>`}},
+  lineup:{ey:'2027 LINEUP',t:'2027 예상 라인업',d:'예상 타순 · 선발 로테이션 · 마무리',body(o){const t=myTeam();if(!t)return myNoT;
+    if(LU==null){return'<div class="myEmpty sm">불러오는 중…</div>'}const T=LU&&LU.teams&&LU.teams[t];if(!T)return'<div class="myEmpty sm">예상 라인업이 아직 없어요.</div>';
+    const bat=T.lineup.slice(0,o.half?5:9),rot=T.rotation.slice(0,5);
+    return`<div class="luG${o.half?' h':''}"><div><p class="mpH">타순</p><ol class="luL">${bat.map(r=>`<li><span>${esc(r.pos)}</span><b>${esc(r.name)}</b></li>`).join('')}</ol></div><div><p class="mpH">선발</p><ol class="luL">${rot.map(r=>`<li><span>${esc(r.n)}</span><b>${esc(r.name)}</b></li>`).join('')}</ol>${T.closer?`<p class="mpH" style="margin-top:10px">마무리</p><p class="luC">${esc(T.closer[1])}</p>`:''}</div></div>${o.half?'':`<p class="nt">* 표시는 변동 가능 · <a href="#stove">자세히 →</a></p>`}`}},
+  radar:{ey:'TEAM PROFILE',t:'팀 강점·약점',d:'타격·선발·불펜·수비·주루 리그 순위',body(o){const t=myTeam();if(!t)return myNoT;const Y=myY(),S=teamStats(Y),me=S.by[t];if(!me)return'<div class="myEmpty sm">기록이 없어요.</div>';
+    const svg=radarSVG(me,S.n,TC(t)==='#231F20'?'#FF5A6B':TC(t),o.half?260:300);
+    if(o.half)return svg;
+    return`<div class="rdG">${svg}<div class="rdT">${MYAX.map(a=>`<div><small>${a[0]}</small><b>${me['rk_'+a[1]]}위</b><span>${a[2](me[a[1]])}</span></div>`).join('')}</div></div><p class="nt">${Y} 시즌 · 타격 OPS, 선발 평균자책점, 불펜 WPA 합, 수비 DRS 추정 합, 주루 BsR 합 기준. 바깥으로 넓을수록 리그 상위.</p>`}},
+  rank:{ey:'RANK HISTORY',t:'순위 흐름',d:'내 구단 연도별 순위',body(o){const t=myTeam();if(!t)return myNoT;const yrs=D.seasons.filter(y=>D.st[y]).slice(o.half?-8:-17);const riv=store.get('myRival','');
+    return rankSVG([t,...(riv&&riv!==t&&!o.half?[riv]:[])],yrs,o.big,o.half)+(o.half?'':`<p class="nt">실선 ${esc(TN(t))}${riv&&riv!==t?` · 점선 ${esc(TN(riv))}(라이벌 위젯에서 고른 구단)`:''} · 점에 마우스를 올리면 순위</p>`)}},
+  rival:{ey:'RIVAL',t:'라이벌 비교',d:'고른 상대 구단과 나란히',body(o){const t=myTeam();if(!t)return myNoT;const Y=myY(),S=teamStats(Y);
+    let r=store.get('myRival','');const codes=D.st[Y].map(z=>z[1]).filter(c=>c!==t);if(!codes.includes(r))r=codes[0];
+    const A=S.by[t],B=S.by[r],sa=D.st[Y].find(z=>z[1]===t),sb=D.st[Y].find(z=>z[1]===r);
+    const rows=[['순위',sa[0]+'위',sb[0]+'위',sa[0]<sb[0]],['승률',f3(sa[6]),f3(sb[6]),sa[6]>sb[6]],['득점',A.R,B.R,A.R>B.R],['자책점',A.ER,B.ER,A.ER<B.ER],['팀 WAR',A.WAR.toFixed(1),B.WAR.toFixed(1),A.WAR>B.WAR],['홈런',A.HR,B.HR,A.HR>B.HR]];
+    const pick=o.half?'':`<div class="mpChips sm">${codes.map(c=>`<button type="button" data-rv="${c}" aria-pressed="${c===r}">${esc(TNy(c,Y))}</button>`).join('')}</div>`;
+    return pick+`<div class="rvT"><div class="rvH"><span style="color:${TC(t)==='#231F20'?'var(--ink)':TC(t)}">${esc(TN(t))}</span><span></span><span style="color:${TC(r)==='#231F20'?'var(--ink)':TC(r)}">${esc(TN(r))}</span></div>${rows.slice(0,o.half?4:6).map(([l,a,b,w])=>`<div><b class="${w?'hot':''}">${a}</b><small>${l}</small><b class="${!w&&a!==b?'hot':''}">${b}</b></div>`).join('')}</div><p class="nt">${Y} 시즌${o.half?' · 상대는 넓게 보기에서 바꿀 수 있어요':''}</p>`}},
+  career:{ey:'CAREER',t:'관심 선수 커리어',d:'연도별 WAR와 OPS·ERA 흐름',body(o){const recs=myRecs();if(!recs.length)return'<div class="myEmpty sm">관심 선수를 추가해 주세요.</div>';
+    const x=myPickFav('myCar',recs),P=playerRecs(x.R.k),rows=x.isP?P.P:P.H;const yrs=rows.map(r=>r.y);
+    const war=rows.map(r=>r.WAR),sec=rows.map(r=>x.isP?r.ERA:r.OPS);
+    return(o.half?'':myFavChips('myCar',recs,x))+`<p class="mnS"><b style="color:var(--ink)">${esc(x.R.n)}</b> · ${yrs[0]}–${yrs[yrs.length-1]} · ${rows.length}시즌</p><div class="crR"><small>WAR</small>${mySpark(war,'#FF5A6B')}</div>${o.half?'':`<div class="crR"><small>${x.isP?'ERA':'OPS'}</small>${mySpark(x.isP?sec.map(v=>v==null?0:4.5-v):sec.map(v=>v==null?0:v-.72),'#8FB0DD')}</div>`}
+      <div class="crY">${rows.slice(o.half?-3:-6).map(r=>`<div><small>${r.y} ${esc(TNy(r.t,r.y))}</small><b>${fW(r.WAR)}</b><span>${x.isP?'ERA '+f2(r.ERA):'OPS '+f3(r.OPS)}</span></div>`).join('')}</div>${o.half?'':`<p class="nt">막대 위쪽이 좋은 쪽 · ${x.isP?'ERA는 4.50':'OPS는 .720'} 기준선과의 차이</p>`}`}},
+  similar:{ey:'SIMILAR',t:'비슷한 선수 찾기',d:'관심 선수와 지표가 닮은 역대 시즌',body(o){const recs=myRecs();if(!recs.length)return'<div class="myEmpty sm">관심 선수를 추가해 주세요.</div>';
+    const x=myPickFav('mySim',recs),kind=x.isP?'p':'h',r=x.isP?x.p:x.h;
+    if(kind==='h'?r.PA<150:r.OUT<90)return myFavChips('mySim',recs,x)+'<div class="myEmpty sm">표본이 적어 비교하기 어려워요 (타자 150타석, 투수 30이닝 이상).</div>';
+    const L=similar(r,kind,o.half?3:5);
+    return(o.half?'':myFavChips('mySim',recs,x))+`<p class="mnS">${esc(x.R.n)} ${x.y} 시즌과 닮은 시즌</p>${myMiniL(L.map(({x:s,d})=>`<div><span><button type="button" class="pn" data-p="${esc(pkey(s.n,s.t,s.y))}">${esc(s.n)}</button> <small>${s.y} ${esc(TNy(s.t,s.y))}</small></span><b>${Math.max(0,Math.round(100-d*20))}%</b></div>`),'')}${o.half?'':`<p class="nt">${kind==='h'?'타율·출루율·장타율·ISO·BB%·K%':'ERA·FIP·WHIP·K%·BB%'}를 표준화해 거리로 비교 · 2010–2026 ${kind==='h'?'300타석':'90이닝'} 이상 시즌</p>`}`}},
+  best:{ey:'TEAM BEST',t:'구단 최고 선수',d:'내 구단 시즌 WAR 상위 타자·투수',body(o){const t=myTeam();if(!t)return myNoT;const Y=myY(),n=o.half?2:3;
+    const H=hitters(Y).filter(h=>h.t===t).sort((a,b)=>b.WAR-a.WAR).slice(0,n),P=pitchers(Y).filter(p=>p.t===t).sort((a,b)=>b.WAR-a.WAR).slice(0,n);
+    const r=(p,s)=>`<div><span><button type="button" class="pn" data-p="${esc(pkey(p.n,p.t,p.y))}">${esc(p.n)}</button> <small>${s}</small></span><b>${fW(p.WAR)}</b></div>`;
+    return`<p class="mpH">타자 WAR</p>${myMiniL(H.map(p=>r(p,'OPS '+f3(p.OPS))),'')}<p class="mpH" style="margin-top:8px">투수 WAR</p>${myMiniL(P.map(p=>r(p,'ERA '+f2(p.ERA))),'')}${o.half?'':`<p class="nt">${Y} 시즌 ${esc(TF(t,Y))}</p>`}`}},
+  today:{ey:'TODAY',t:'오늘의 기록 카드',d:'내 구단 역대 기록을 날마다 하나씩',body(o){const t=myTeam();if(!t)return myNoT;const F=todayFacts(t);if(!F.length)return'';
+    const day=Math.floor(Date.now()/864e5),f=F[((day+myTodayOff)%F.length+F.length)%F.length];
+    return`<div class="tdC"><small>${esc(f[0])}</small><b>${esc(f[1])}</b>${f[2]?`<span>${esc(f[2])}</span>`:''}</div><button type="button" class="tdN" data-tdn>다른 기록 보기</button>`}}
+});
+const MYDEF={feat:'team',order:['yday','players','stove','news','metric','best','today','clutch','sched']};
+const MYHALF={team:1,clutch:1,sched:1,best:1,today:1,rank:1,rival:1,similar:1,career:1,radar:1};
 const myHalf=id=>{const m=store.get('mySize',{});return id in m?m[id]==='half':!!MYHALF[id]};
 function myLay(){let f=store.get('myFeat',MYDEF.feat),o=store.get('myOrder',MYDEF.order);if(f&&!MYW[f])f='';o=o.filter((x,i)=>MYW[x]&&x!==f&&o.indexOf(x)===i);return{f,o,off:Object.keys(MYW).filter(x=>x!==f&&!o.includes(x))}}
 const mySave=(f,o)=>{store.set('myFeat',f);store.set('myOrder',o)};
@@ -1038,6 +1162,9 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('#my button');if(!t||t.classList.contains('pn'))return;const d=t.dataset,{f,o}=myLay();
   if(d.mt!=null){if(d.mt)store.set('myTeam',d.mt);myPick=false}
   else if(d.add){if(!favs.includes(d.add)){favs=[...favs,d.add];store.set('favs',favs)}}
+  else if(d.rv)store.set('myRival',d.rv);
+  else if(d.fk){const[k,v]=d.fk.split('|');store.set(k,v)}
+  else if(d.tdn!=null)myTodayOff++;
   else if(d.sz){const m=store.get('mySize',{});m[d.sz]=myHalf(d.sz)?'full':'half';store.set('mySize',m)}
   else if(d.mpk){const[k,l]=d.mpk.split('|'),key=k==='h'?'myMH':'myMP',cur=mySel(k).map(m=>m[0]);store.set(key,cur.includes(l)?cur.filter(x=>x!==l):cur.length<MYMAX?[...cur,l]:cur)}
   else if(d.mpick!=null)myMPick=!myMPick;
@@ -1155,7 +1282,7 @@ const trendRO=new ResizeObserver(()=>drawTrend());
     if(!own){window.open(PAGES,'_blank','noopener');say('새 탭의 대시보드에서 이 버튼을 한 번 더 누르면 설치돼요.');return}
     if(ev){ev.prompt();const r=await ev.userChoice;ev=null;if(r.outcome!=='accepted')say('설치를 취소했어요. 다시 누르면 설치할 수 있어요.');return}
     say('Edge나 Chrome 주소창 오른쪽의 "앱 설치" 아이콘을 누르세요. 이미 설치했다면 시작 메뉴에서 "CLUTCHBOX"를 찾으면 돼요.')})})();
-fetch('lineup.json').then(r=>r.ok?r.json():null).catch(()=>null).then(l=>{LU=l;if(l&&l.asof){const[,m,dd]=l.asof.split('-');document.querySelectorAll('[data-asof]').forEach(x=>x.textContent=`${+m}월 ${+dd}일`);if($('v-stove')?.classList.contains('on'))$('sub').textContent=`${l.asof.replace(/-/g,'.')} 기준 · 구단 발표와 보도`}if($('v-stove')?.classList.contains('on'))luV()});
+fetch('lineup.json').then(r=>r.ok?r.json():null).catch(()=>null).then(l=>{LU=l||false;if(typeof D!=='undefined'&&D&&route()==='home')setTimeout(render,0);if(l&&l.asof){const[,m,dd]=l.asof.split('-');document.querySelectorAll('[data-asof]').forEach(x=>x.textContent=`${+m}월 ${+dd}일`);if($('v-stove')?.classList.contains('on'))$('sub').textContent=`${l.asof.replace(/-/g,'.')} 기준 · 구단 발표와 보도`}if($('v-stove')?.classList.contains('on'))luV()});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.H=d.h.map(a=>obj(HK,a));D.P=d.p.map(a=>obj(PK,a));buildPK();favs=[...new Set(favs.map(k=>k.includes('|')?(PKM.get(k)||k):k))];store.set('favs',favs);computeAdv();S.y=d.seasons[d.seasons.length-1];if(d.seasons.includes(2027)){const a=document.querySelector('a[href="#reg27"]');a.classList.remove('soon');a.querySelector('em')?.remove()}
   $('foot').textContent=`KBO 기록실 ${d.seasons[0]}–${S.y} · ${d.updated} 수집`;trendRO.observe($('trend'));render()})
  .catch(()=>{$('sub').textContent='데이터를 불러오지 못했어요. 새로고침해 주세요.'});
