@@ -527,7 +527,7 @@ body.dk .myW a:not([class]),body.dk .myHero a:not([class]){color:#8FB0DD}
   <section class="view" id="v-stove">
     <div class="kpis" id="svK"></div>
     <div class="card lu" id="luCard"></div>
-    <div class="card"><div class="ch"><div><h2>2027 FA 22명</h2><p>12월 21일 기준 계약 현황</p></div><div class="seg" id="faF" role="group" aria-label="계약 상태"></div></div><div class="scroll"><table id="faT"></table></div></div>
+    <div class="card"><div class="ch"><div><h2>2027 FA 22명</h2><p id="faAsof"></p></div><div class="seg" id="faF" role="group" aria-label="계약 상태"></div></div><div class="scroll"><table id="faT"></table></div></div>
     <p class="note" id="svSrc"></p>
   </section>
 </main>
@@ -784,7 +784,7 @@ function stove(){
   $('faT').innerHTML=`<thead><tr><th class="l">선수</th><th class="l">원소속</th><th class="l">포지션</th><th>등급</th><th class="l">상태</th><th class="l">조건</th></tr></thead><tbody>${L.map(r=>`<tr><td class="l"><b>${esc(r[0])}</b></td><td class="l">${tm(r[1])}</td><td class="l">${esc(r[2])}</td><td>${esc(r[3])}</td><td class="l">${r[4]==='미계약'?'<span class="tag r">미계약</span>':r[5]!==r[1]?`<span class="tag n">→ ${esc(TN(r[5]))}</span>`:'<span class="tag">잔류</span>'}</td><td class="l">${esc(r[6]||'')}</td></tr>`).join('')}</tbody>`;
   luV();
   if(0)$('fxT').innerHTML=`<thead><tr><th class="l">구단</th><th class="l">감독</th><th class="l">외국인 · 아시아쿼터</th></tr></thead><tbody>${D.stove.mgr.map(r=>`<tr><td class="l">${tm(r[0])}</td><td class="l"><b>${esc(r[1])}</b>${r[2]?`<br><small style="color:var(--mute)">${esc(r[2])}</small>`:''}</td><td class="l" style="white-space:normal;min-width:14em">${esc((D.stove.fx.find(x=>x[0]===r[0])||[])[1]||'')}</td></tr>`).join('')}</tbody>`;
-  $('svSrc').textContent=D.stove.src;
+  $('svSrc').textContent=D.stove.src;$('faAsof').textContent=(D.stove.src.match(/[\d.]+ 기준/)||[''])[0]+' 계약 현황';
 }
 
 
@@ -1276,7 +1276,7 @@ function aboutV(){$('v-about').innerHTML=`<article class="legal"><h2>지표 안�
 <h3>종합</h3><ul><li><b>WAR</b>: 타격·주루·수비(투수는 실점 억제)로 만든 득점 가치를 그해 리그의 1승당 득점으로 나눠 승리 수로 바꾼 값이에요.</li><li><b>WPA</b>: 다음 스포츠 문자중계에 나오는 타석 전후 승리 확률의 변화를 선수별로 더한 값이에요(2024년 이후). 승리 확률 자체는 다음 스포츠의 값이에요.</li></ul>
 <h3>예상·추정 정보</h3><ul><li><b>2027 예상 라인업·로테이션·마무리</b>: 2026 기록, 실제 출전 포지션·타순, 이동 현황을 바탕으로 한 예상이에요. 구단의 공식 발표가 아니고, *가 붙은 자리는 바뀔 가능성이 커요.</li><li><b>스토브리그 계약·이적</b>: 구단 발표와 언론 보도를 바탕으로 해요. 확정되지 않은 내용은 미계약·미정으로 표시해요. 오류 제보 창구는 준비 중이에요.</li><li><b>뉴스 키워드 지도</b>: 언론사 RSS의 기사 제목과 요약만으로 키워드를 뽑아 묶은 결과예요. 기사 본문은 저장하지 않아요.</li></ul>
 </article>`}
-const APPV='v1.00.4',SLOGAN='뜨거운 승부, 냉철한 분석.';
+const APPV='v1.00.5',SLOGAN='뜨거운 승부, 냉철한 분석.';
 const MYDEFS={game:['yday','players','metric','topics','heads','clutch','sched','best','today','stove'],rest:['yday','players','heads','topics','metric','clutch','best','today','sched','stove'],off:['stove','topics','heads','players','yday','metric','best','today','clutch','sched']};
 const SEASON_L={game:'경기일',rest:'경기 없는 날',off:'비시즌 · 스토브리그'};
 // 시즌 상태: 가장 최근 경기(어제의 승부처 데이터)가 4일 안이면 시즌 중. 월요일이나 이틀 이상 경기가 없으면 '경기 없는 날', 그 밖은 '경기일'. 미리보기는 ?season=game|rest|off
